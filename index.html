@@ -55,6 +55,44 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 @media(max-width:580px){.gradeRow .marks{gap:4px}.marks .mark{font-size:.8rem;padding:3px 7px}.gradeRow .tag{min-width:58px}.gradeHead{align-items:start}.gradeHead small{line-height:1.5}.gradeRow .marks .mark b{flex-shrink:1}}
 
 #drill,#drQuestion,#drInputs,#drResult,.personal{scroll-margin-top:16px}
+/* Reading the exam prompt */
+#drQuestion .drLabel,#drSources{display:flex;align-items:baseline;gap:9px 13px;flex-wrap:wrap}
+#drQuestion .drLabel{font-size:.81rem;color:var(--muted);margin:10px 0 3px}
+#drQuestion .drLabel b,#drPlain summary{font-size:.93rem;color:#07655e;font-weight:700}
+#drFormal{font-size:1.065rem;line-height:2.02;font-variant-numeric:tabular-nums;color:var(--ink)}
+#drFormal i,.drSymbol i,.drApply i{font:italic 1.13em 'Cambria','Times New Roman',serif}
+#drFormal sub,.drSymbol sub,.drApply sub{font:italic .82em 'Cambria','Times New Roman',serif;line-height:0}
+#drFormal .drGiven{display:inline;color:#075e58;font:inherit;font-weight:500;letter-spacing:inherit;border:0;border-bottom:1px dashed #559d93;border-radius:0;background:transparent;box-shadow:none;padding:0 1px;margin:0;min-height:0;line-height:1.6;white-space:normal;max-width:100%;text-align:left;vertical-align:baseline;transform:none;cursor:pointer;overflow-wrap:anywhere}
+#drFormal .drPhrase{display:inline-flex;max-width:100%;vertical-align:baseline;align-items:baseline}
+#drFormal .drPhrase .drGiven{min-width:0;white-space:normal}
+#drFormal .drGiven:is(:hover,:focus-visible,.drChosen){color:#863e07;border-color:#b67231;background:#fff0d6;border-radius:3px}
+#drFormal .drGiven:focus-visible,#drMap summary:focus-visible,#drPlain summary:focus-visible{outline:2px solid #0c7167;outline-offset:3px}
+#drQuestion #drPlain{margin-top:11px;padding-top:10px;border-top:1px solid var(--rule)}
+#drQuestion #drPlain summary{gap:5px;width:fit-content}
+#drText{margin-top:4px}
+#drQuestion .drMeta{gap:7px 13px}
+#drSources a{font-weight:600;color:#155471;text-decoration:underline;text-decoration-color:#b2ccd8;text-underline-offset:3px}
+#drSources a:hover{color:#075e58;text-decoration-color:currentColor}
+#drPrecision{flex:1 1 320px}
+#drMap{margin-top:15px;border:1px solid #cedeDC;border-radius:10px;background:#fbfdfd;overflow:hidden}
+#drMap summary{display:flex;align-items:center;gap:8px;padding:11px 15px;color:#075e58;background:#eef8f6;font-weight:700}
+#drMap summary small{font-size:.84rem;font-weight:400;color:#466562;margin-left:auto}
+#drMap summary:hover{background:#e7f4f1}
+#drNote{font-size:.9rem;line-height:1.75;color:#325963;background:#f5faf9;padding:9px 16px;border-top:1px solid #d9e9e6}
+.drUse{display:grid;grid-template-columns:minmax(0,23fr) minmax(0,31fr) minmax(0,46fr);gap:0 19px;line-height:1.75;padding:12px 16px;border-top:1px solid #e1ebe9;color:#2c4352;background:#fff;font-size:.95rem;font-variant-numeric:tabular-nums;scroll-margin-block:16vh;overflow-wrap:anywhere}
+.drHeaders{background:#f6f9fa;color:#41606a;font-size:.84rem;font-weight:700;padding-block:7px}
+.drUse .drSymbol{color:#075e58;font-weight:650}
+.drUse .drApply{color:#183747}
+.drUse.drChosen,.drUse:focus{background:#fff6e6;box-shadow:inset 4px 0 0 #c77426;outline:0}
+.drUse.drChosen .drSymbol{color:#8a420b}
+@media(max-width:760px){
+ #drFormal{font-size:1rem;line-height:1.95}#drQuestion .drLabel{gap:4px 10px;font-size:.76rem}
+ #drMap summary{padding:10px 12px}#drMap summary small{font-size:.76rem;text-align:right}
+ .drUse{display:block;font-size:.93rem;padding:12px;scroll-margin-block:10vh}.drUse .drApply{margin-top:4px}.drApply:before{content:"代入　";color:#8a420b;font-size:.85rem;font-weight:700}
+ .drUse.drHeaders{display:none}#drNote{padding:9px 12px}#drSources{gap:6px 10px}
+}
+@media(max-width:490px){#drMap summary small{display:none}}
+@media print{#drFormal .drGiven{color:inherit;border:0}.drUse{break-inside:avoid}#drQuestion .drLabel span{display:none}}
 #drill .box{margin-bottom:16px}
 .drillbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
 .drillbar label{display:grid;gap:6px;flex:1 1 230px;font-weight:700;color:var(--ink);min-width:0}
@@ -128,8 +166,16 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 <div class="box drillbar"><label for="drillType">选择题型<select id="drillType"></select></label><div class="bar">
 <button id="drExample">看本题详解</button><button id="drTry">遮住答案自己算</button><button id="drNext" class="primary">换一组数练习 ↻</button></div></div>
 <article class="box" id="drQuestion"><div class="flexhead"><div class="overline" id="drKind"></div><a id="drRef" class="gradeAction">回看对应知识点</a></div>
-<div class="drInfo"><div><h2 id="drTitle"></h2><p id="drText"></p></div><div id="drFig"></div></div>
-<div class="drMeta"><span>自编变式</span><span id="drPrecision"></span></div></article>
+<div class="drInfo"><div><h2 id="drTitle"></h2>
+<div class="drLabel"><b>标准题干</b><span>点带下划线的条件，查看用法</span></div>
+<div id="drFormal"></div>
+<details id="drPlain" open><summary>通俗读法</summary><p id="drText"></p></details></div><div id="drFig"></div></div>
+<div class="drMeta"><span>自编变式</span><div id="drSources"></div><span id="drPrecision"></span></div>
+<details id="drMap"><summary><span>已知量怎么用</span><small>读条件，找公式，代入本组数据</small></summary>
+<div id="drNote"></div>
+<div class="drUse drHeaders" aria-hidden="true"><div>题干中的量</div><div>它告诉你什么</div><div>怎么代入</div></div>
+<div id="drUses"></div>
+</details></article>
 <div id="drInputs" class="box" hidden><h3>分步填写</h3><div id="drFields" class="fields"></div><div id="drPaint"></div>
 <div class="bar"><button id="drGrade" class="primary">提交分步批改</button><button id="drHint">提示第一步</button><button id="drPeek">看本题解法</button></div><div id="drHelp" role="status"></div></div>
 <div id="drResult" aria-live="polite"></div>
@@ -1674,6 +1720,150 @@ function drMatrix(r,p,mode,answers){
  scroll.append(grid);p.append(make('h3','',solved?'改化法方程的非零块':'涂出非零块'),make('p','muted',solved?'深色主对角块始终存在，绿色表示两片间存在连接。'+(mode==='checked'?'橙色标记漏涂和多涂的位置。':''):'点一个方格会同步涂上对称位置。主对角块已经填好，横向滑动可看完矩阵。'),scroll)
 }
 function drHide(){$('#drResult').replaceChildren();$('#drHelp').replaceChildren()}
+/* Standard practice prompts. Read r.a only, never re-roll the values or reuse a solved row. */
+function drReading(r){
+ const a=r.a,rows=[];
+ const at=(label,meaning,use,head=label)=>{
+  const n=rows.push([head,meaning,use])-1;
+  return '<button type="button" class="drGiven" data-given="'+n+'" aria-controls="drUse'+n+'" title="查看这个条件的用法">'+label+'</button>'
+ };
+ const sub=(x,i)=>'<i>'+x+'</i><sub>'+i+'</sub>',par=x=>x<0?'('+x+')':x;
+ const datum=(val,name='')=>{
+  let p=Math.round(val*8),q=8;
+  if(!Number.isFinite(val)||p/8!==val)return val+name;
+  while(q>1&&p%2===0){p/=2;q/=2}
+  return (p===1&&name?'':p)+name+(q===1?'':'/'+q)
+ };
+ const known=w=>w?'已测控制坐标均作为带权观测值参加平差':'已测控制坐标均作固定值处理';
+ const rank='内方位元素已知，不设附加参数，假定系数阵列满秩。';
+ let stem='',book='',slide='',note='';
+ switch(r.k){
+ case 'bil':{
+  const [A,B,C,D,u,v]=a;
+  const g=i=>sub('g',i),T=g('k,l'),fx=datum(u),fy=datum(v),ix=datum(1-u),iy=datum(1-v);
+  const horiz=(L,R)=>'('+ix+') × '+L+' + ('+fx+') × '+R;
+  const top=at(g('i,j')+' = '+A+'，'+g('i+1,j')+' = '+B,'上排从左到右。第一个下标加 1，向右移一个采样间隔。','先用左右权重求上排内插值 g₀ = '+horiz(A,B)+'。');
+  const bottom=at(g('i,j+1')+' = '+C+'，'+g('i+1,j+1')+' = '+D,'下排从左到右。第二个下标加 1，向下移一个采样间隔。','沿用同一对左右权重，求下排内插值 g₁ = '+horiz(C,D)+'。');
+  const dx=at('<i>k − i</i> = '+datum(u,'Δ'),'从左上角向右的距离。除以 Δ，得到横向所占的格数。','u = (k − i)/Δ = '+fx+' = '+u+'。右边权重为 u，左边权重为 1 − u = '+ix+'。');
+  const dy=at('<i>l − j</i> = '+datum(v,'Δ'),'从左上角向下的距离。这里的 l 是小写字母。','v = (l − j)/Δ = '+fy+' = '+v+'。下排权重为 v，上排权重为 1 − v = '+iy+'。');
+  const delta=at('Δ','相邻采样点的间距。横、纵两个方向的采样间隔相等。','用偏移距离除以间隔，Δ 约掉。题目不必再给出 Δ 的数值。');
+  const target=at(T,'待求点 P 的灰度。g₀、g₁ 分别是图中 P 正上方、正下方两点的内插值。','最后沿竖直方向内插，'+T+' = ('+iy+') × g₀ + ('+fy+') × g₁。两次水平内插均保留原值。');
+  stem='已知相邻四个像元的灰度为 '+top+'，'+bottom+'。设 '+dx+'，'+dy+'，'+delta+' 为采样间隔。用双线性插值计算 '+target+'。';
+  rows.forEach((row,i)=>row.push([3,4,1,2,0,5][i]));
+  book='教材 p.179 第 6 题';slide='5.1 · 17–20';note='先算偏移量占一格的比例，再横向插两次、纵向插一次。每次都给离得近的一端更大的权重，两端权重之和为 1。';
+  break
+ }
+ case 'net':{
+  const [c,w,sort]=a;
+  const line=at('两条航线，每条 '+c+' 张像片','每张像片有 6 个外方位元素，图中框内的是片号。','摄站部分共有 6 × (2 × '+c+') 个未知量。');
+  const order=at((sort?'沿航线':'垂直航线')+'方向编号','改化法方程的块行、块列都按片号排列，一块为 6 × 6。','对角块均保留。若两片共有含未知坐标的物点，标出那一对对称块。取这些片对的最大片号差 D，含对角块的半带宽为 6(D + 1)。');
+  const cover=at('本列及左右相邻列','上航线每片含第 1、2、3 行，下航线每片含第 3、4、5 行。图外的列舍去。','按片累计点次 Q。首尾片各取 2 列，内侧片各取 3 列，每列 3 点。同一点在几片可见就计几次。');
+  const pts=at('图示控制点及待定点','三角形为平高点，实心圆为高程点，圈叉为待定点。第三行上下航线共用。','按物点数未知量。设高程点数为 H，待定点数 U = 5 × '+c+' − 4 − H。公共点只计一个物点。');
+  const ctrl=at(known(w),w?'每个平高点有 3 个控制观测，每个高程点有 1 个。所有物点均有 3 个未知坐标。':'平高点没有未知坐标。高程点只固定 Z，仍有 X、Y 两个未知数。',(w?'n = 2Q + 3 × 4 + H，t = 6 × (2 × '+c+') + 3 × (5 × '+c+')。':'n = 2Q，t = 6 × (2 × '+c+') + 2H + 3U。')+'列满秩时，r = n − t。',w?'控制坐标带权':'控制坐标固定');
+  stem='用光束法进行区域网平差。测区有'+line+'，按'+order+'。各片覆盖'+cover+'，越界列不计。上、下航线分别覆盖第 1～3 行、第 3～5 行。采用'+pts+'，'+ctrl+'。'+rank+'求像点观测总点次 Q、观测值个数 n、未知数个数 t 及多余观测数 r。画出消去物点坐标后改化法方程系数阵的非零子块分布，求含主对角块的标量半带宽。';
+  book='教材 p.115–118';slide='4.3 · 4–10';note='参照 2013—2014 学年 A 卷图④的读图方法，点位与编号以本组图为准。';break
+ }
+ case 'bundle':{
+  const [p,m,c,z,h,u,w]=a;
+  const photos=at(p+' 张像片','总片数。内方位已知，每片只解算 6 个外方位元素。','外方位未知数为 6 × '+p+'。');
+  const q=at('Q = '+m,'像点观测总点次。每一像点量测 x、y 两个坐标。','像点坐标观测数为 2 × '+m+'。同一物点在多张片上出现时要分次计数。');
+  const full=at('平高控制点 '+c+' 个','每点已测 X、Y、Z 三个分量。',w?'每点有 3 个坐标未知数，同时增加 3 × '+c+' 个控制观测。':'三个坐标均固定，每点没有坐标未知数。');
+  const partial=at('高程控制点 '+z+' 个、平面控制点 '+h+' 个','高程点只测 Z，平面点只测 X、Y。',w?'两类点各有三个未知坐标。控制观测增加 '+z+' + 2 × '+h+' 个。':'高程点求 X、Y，平面点求 Z。共计 2 × '+z+' + '+h+' 个未知数。');
+  const unk=at('待定点 '+u+' 个','每个待定点的 X、Y、Z 均未知。','只按不同物点数计入 3 × '+u+' 个未知数。');
+  const cond=at(known(w),w?'控制坐标既作为未知量，又有相应的带权观测方程。':'已知量直接代入，不另外列控制观测方程。',(w?'n = 2Q + 3 × '+c+' + '+z+' + 2 × '+h+'，t = 6 × '+p+' + 3 × ('+[c,z,h,u].join(' + ')+')。':'n = 2Q，t = 6 × '+p+' + 2 × '+z+' + '+h+' + 3 × '+u+'。')+'最后求 r = n − t。',w?'控制坐标带权':'控制坐标固定');
+  stem='某区域网有'+photos+'，像点观测总点次为 '+q+'。网内有'+full+'、'+partial+'、'+unk+'，各类物点互不重复。采用光束法区域网平差，'+cond+'。'+rank+'求观测值个数 n、未知数个数 t 和多余观测数 r。';
+  book='教材 p.115–118、125–128';slide='4.3 · 3–11';break
+ }
+ case 'scale':{
+  const [f,m,z,n]=a;
+  stem='按水平摄影近似，已知航摄仪主距 '+at('f = '+f+' mm','主距用毫米给出，航高要求用米。','先换算主距，f = '+f+'/1000 m。')+'，摄影比例尺为 '+at('1∶'+m,'比例尺分母 m = '+m+'。比例尺对应平均地面以上的相对航高 H。','由 1/m = f/H 得 H = ('+f+'/1000) × '+m+' m。')+'，测区平均地面高程 '+at('Z̄ = '+z+' m','相对航高从平均地面算起，摄站高程从高程基准面算起。','两者相加，Zₛ = H + '+z+' m。')+'。内方位元素已知，在该像片上量测了'+at(n+' 个分布良好的平高控制点','每个控制点的物方坐标已知，在像片上提供 x、y 两个观测值。','单片后方交会解 6 个外方位元素。列满秩时 r = 2 × '+n+' − 6。')+'的像点坐标。求相对航高 H、摄站高程 Zₛ 及单片空间后方交会的多余观测数 r。';
+  book='教材 p.58–64';slide='2.4 · 3–16';break
+ }
+ case 'depth':{
+  const [s,b,f,x,y]=a;
+  stem='一水平立体像对由等高、光轴平行的垂直摄影获得，摄影基线沿 +X 方向。已知摄站高程 '+at('Zₛ = '+s+' m','两摄站高程相同。物点在摄站下方。','由相对高度 D 反求物点高程，Z = '+s+' − D，单位为米。')+'，基线长 '+at('B = '+b+' m','摄影基线是两摄站间的物方距离。','B 决定物方长度单位。代入 D = B(f/p)，即 '+b+' × (f/p) m。')+'，主距 '+at('f = '+f+' mm','主距和左右视差都用毫米表示。','比值 f/p = '+f+'/p 没有量纲，不必单独把 f 换成米。')+'。以各像主点为原点，左、右像片上同名像点的横坐标分别为 '+at('x₁ = '+x+' mm，x₂ = '+y+' mm','下标 1、2 分别对应左片、右片。坐标含符号。','左右视差 p = x₁ − x₂ = '+par(x)+' − '+par(y)+'，单位为毫米。')+'。求左右视差 p、摄站相对物点的高度 D 和物点高程 Z。';
+  book='教材 p.76–79';slide='3.2 · 9–15';break
+ }
+ case 'peak':{
+  const [l,m,t,s,h]=a;
+  stem='沿一维搜索方向，以 '+at('h = '+h+' 像素','相邻两个采样位置的距离。','δ 表示偏移了几步，实际位移为 '+h+' × δ 像素。')+' 为步长，在峰值位置 '+at('s = '+s+' 像素','s 是离散峰的位置，是计算偏移的中心。','拟合时把 s − h、s、s + h 记作 −1、0、1。最后换回原坐标 s′ = '+s+' + '+h+' × δ。')+' 及两侧采样。已知 '+at('ρ(s − h) = '+l+'，ρ(s) = '+m+'，ρ(s + h) = '+t,'从左至右依次为相关系数 L、M、R，横坐标另由 s 和 h 确定。','二阶差分 d = '+l+' − 2 × '+m+' + '+t+'。对拟合抛物线求导并令其为零，得 δ = ('+l+' − '+t+')/(2d)。','左、中、右三个 ρ')+'。用三点抛物线拟合精化匹配位置，求二阶差分 d、顶点相对中心的有符号偏移步数 δ 和精化坐标 s′。';
+  book='教材 p.194–198';slide='6.2 · 30–37';break
+ }
+ case 'ncc':{
+  const L=a.slice(0,3),R=a.slice(3),vec=v=>'('+v.join(', ')+')';
+  const win=(v,t,n)=>at(t+' = '+vec(v),n+'窗的三个原始灰度。每个像元权重相同。','均值为 ('+v.join(' + ')+')/3。将本窗各灰度减去该均值，得到向量 '+(t==='f'?'u':'v')+'。');
+  stem='在数字影像匹配中，左右两个同形窗口的灰度序列分别为 '+win(L,'f','左')+'、'+win(R,'g','右')+'。各像元等权，按'+at('相应位置一一配对','第 i 个左窗像元与第 i 个右窗像元对应。','原始灰度差平方和 SSD = '+L.map((v,i)=>'('+v+' − '+R[i]+')²').join(' + ')+'。','同序配对')+'。求两窗的平均灰度、'+at('去均值的归一化相关系数 NCC','两个窗口分别减自己的均值，先消除整体亮度偏移。','NCC = (u·v)/√[(u·u)(v·v)]。分母用两个向量各自长度的乘积，结果应在 [−1, 1] 内。','去均值计算 NCC')+' 及原始灰度差平方和 SSD。';
+  book='教材 p.187–192';slide='6.2 · 5–19';break
+ }
+ case 'sgm':{
+  const [C,p,q,x,...y]=a;
+  stem='在半全局匹配（SGM）中，设像元 p 的数据项 '+at('C(p, d₀) = '+C,'当前视差下，中心像元自身的匹配代价。','本题的局部能量 Eₚ = '+C+' + V₁ + V₂ + V₃。数据项只加一次。')+'，平滑项的惩罚系数为 '+at('P₁ = '+p+'，P₂ = '+q,'相邻视差变化越大，惩罚越重。','每对先算绝对差。差为 0 时取 0，差为 1 时取 '+p+'，差大于 1 时取 '+q+'，每对只选一档。')+'。中心像元的视差为 '+at('d₀ = '+x,'每次都以同一个中心像元为参照。','分别计算 |d₀ − dᵢ|，不要依次比较邻点。')+'，三个邻域像元的视差依次为 '+at('(d₁, d₂, d₃) = ('+y.join(', ')+')','三个邻点分别与中心构成一对，每对只计一次。','依次算 '+y.map(v=>'|'+x+' − '+v+'|').join('、')+'，按相同顺序记下 V₁、V₂、V₃。','三个邻点的视差')+'。求各对的平滑惩罚及由该数据项和上述三对惩罚组成的局部能量 Eₚ。';
+  book='教材 p.229 第 25 题（相关）';slide='6.5 · 11–14、32–35';break
+ }
+ case 'quant':{
+  const v=a[0];
+  stem='整像素相关中，沿一维搜索方向的采样间隔为 '+at('Δ = '+v+' 像素','Δ 是完整的采样间隔。将连续峰位置舍入到最近采样点。','最远只能偏半个间隔，绝对误差上界为 '+v+'/2 像素。')+'。假定'+at('相关峰选取正确','只计量化误差 ε，排除匹配到其他峰的粗差。','误差区间以 0 为中心，两端分别为 −Δ/2 和 Δ/2。')+'，量化误差'+at('服从均匀分布','整个区间等可能，均值为 0。标准差与均方根误差相等。','对 ε² 在区间上取平均，得 σ² = Δ²/12 = '+v+'²/12，单位为像素²。再开方得 σ，单位为像素。')+'。求量化误差的绝对值上界、方差 σ² 及标准差 σ。';
+  book='教材 p.229 第 9 题（相关）';slide='6.2 · 32–37';break
+ }
+case 'cell':{
+  const [x0,y0,dx,dy,x,y]=a;
+  stem='已知矩形格网 DEM 的左下角起点坐标 '+at('(X₀, Y₀) = ('+x0+', '+y0+') m','左下为格网原点。坐标差表示从原点到 P 的实际距离。','先求 X − X₀ = '+x+' − '+x0+'，Y − Y₀ = '+y+' − '+y0+'，单位为米。')+'，格网间隔 '+at('ΔX = '+dx+' m，ΔY = '+dy+' m','左右相邻格点相距 ΔX，上下相邻格点相距 ΔY。','横向格数 u = ('+x+' − '+x0+')/'+dx+'，纵向格数 v = ('+y+' − '+y0+')/'+dy+'。')+'。设网内一点 '+at('P('+x+', '+y+')','P 的第一分量 X 对应列方向，第二分量 Y 对应行方向。','将 X = '+x+' m、Y = '+y+' m 分别代入横、纵两个方向的计算式。')+'，坐标单位为米。'+at('行、列号均从 0 起算','行号向上递增，列号向右递增。题目要求所在单元。','向下取整，行号 NR = ⌊v⌋，列号 NC = ⌊u⌋。不能按最近格点四舍五入。')+'，向上为行号增大的方向，向右为列号增大的方向。求 P 相对于起点的横、纵格数及其所在格网的行号 NR 与列号 NC。';
+  book='教材 p.264 第 3 题';slide='7.4 · 5–7';break
+ }
+ case 'slope':{
+  const [a0,b,c,d,x,y]=a;
+  stem='某矩形格网 DEM 的一个单元，以左下角为原点，X 向右、Y 向上。四个角点的高程分别为 '+at('Z₀₀ = '+a0+' m，Z₁₀ = '+b+' m','下边的左、右两点。第一个下标表示 X 方向，第二个表示 Y 方向。','下边的横向高差为 '+b+' − '+a0+'，上边的横向高差为 '+d+' − '+c+'。')+'，'+at('Z₀₁ = '+c+' m，Z₁₁ = '+d+' m','上边的左、右两点。Y 正向为从下到上。','左边的纵向高差为 '+c+' − '+a0+'，右边的纵向高差为 '+d+' − '+b+'。')+'，格网间隔为 '+at('ΔX = '+x+' m，ΔY = '+y+' m','横向高差除以 ΔX，纵向高差除以 ΔY。对同向的两条边取平均。','A = [('+b+' − '+a0+') + ('+d+' − '+c+')]/(2 × '+x+')，B = [('+c+' − '+a0+') + ('+d+' − '+b+')]/(2 × '+y+')。')+'。用四点等权拟合平面 Z = AX + BY + C，求 A、B、坡度角及'+at('上坡方向角','题设规定从 +X 轴逆时针量到上坡方向。梯度 (A, B) 指向高程增大方向。','坡度角为 arctan √(A² + B²)。方向角用 atan2(B, A)，换为度后若为负值再加 360°。')+'（自 +X 轴逆时针量取，取值范围为 [0°, 360°)）。';
+  book='教材 p.264 第 16 题（相关）';slide='7.4 · 29–30';note='读清方向约定。若另一题要求下坡方向，同一起算轴下需将上坡方向旋转 180°。';break
+ }
+ case 'tin':{
+  const [ax,ay,az,bx,by,bz,cx,cy,cz,x,y]=a,tuple=(name,i)=>name+'('+a.slice(i,i+3).join(', ')+')';
+  stem='不规则三角网（TIN）中一三角形的三个顶点坐标 (X, Y, Z) 分别为 '+at(tuple('A',0),'以 A 为平面向量的起点。第三分量是高程。','用平面坐标 ('+ax+', '+ay+') 作差。第三分量 '+az+' m 留到高程加权一步。')+'、'+at(tuple('B',3),'AB 是第一条基向量。','AB = ('+bx+' − '+ax+', '+by+' − '+ay+')。对应权 λᵦ = [AP, AC]/[AB, AC]。')+'、'+at(tuple('C',6),'AC 是第二条基向量。','AC = ('+cx+' − '+ax+', '+cy+' − '+ay+')。对应权 λ꜀ = [AB, AP]/[AB, AC]。')+'。三角形内一点的平面坐标为 '+at('P('+x+', '+y+')','P 只给出平面位置，高程未知。','AP = ('+x+' − '+ax+', '+y+' − '+ay+')。令 AP = λᵦ AB + λ꜀ AC，分 X、Y 两式求权。')+'，各坐标单位均为米。按三角形平面'+at('线性内插','三顶点的权之和为 1。点位于三角形内，各权均应大于 0。','λₐ = 1 − λᵦ − λ꜀。将权与同一顶点的高程配对，Zₚ = '+az+'λₐ + '+bz+'λᵦ + '+cz+'λ꜀。')+'，依次求 B、C、A 的重心坐标及 P 点高程。';
+  book='教材 p.264 第 21 题（相关）';slide='7.3 · 17–23';note='[u, v] 表示二维行列式 uₓvᵧ − uᵧvₓ。用重心坐标和用三点定平面，可得到相同的内插高程。';break
+ }
+ case 'iter':{
+  const [z1,z2,z3]=a;
+  stem='单像修测时，设局部地表可近似视为一斜平面。对同一地面点逐次迭代，连续三次所得高程为 '+at('Z₁ = '+z1+' m','第一项，与第三项相乘。','分子 N = Z₁Z₃ − Z₂² = '+z1+' × '+z3+' − '+z2+'²，单位为 m²。')+'，'+at('Z₂ = '+z2+' m','第二项在两式中形式不同。分子中平方，分母中乘 2。','分母 D = Z₁ + Z₃ − 2Z₂ = '+z1+' + '+z3+' − 2 × '+z2+'，单位为 m。')+'，'+at('Z₃ = '+z3+' m','第三项与第一项地位对称。保留三次计算的原有顺序。','在分子中与 '+z1+' 相乘，在分母中与 '+z1+' 相加。')+'。若'+at('相邻两次迭代误差之比近似为常数','设所求高程为 Z，三次误差约成等比数列。','由 (Z₂ − Z)² ≈ (Z₁ − Z)(Z₃ − Z) 消去 Z²。若 D ≠ 0，取 Z ≈ N/D，保留正负号。','误差近似成等比数列')+'，试用三次高程加速公式求该点高程，分别列出分子、分母和计算结果。';
+  book='教材 p.263–264';slide='7.4 · 33–36';note='试题汇编第 20 页可对照单像修测的迭代思路。';break
+ }
+ case 'ortho':{
+  const [x,y,g,c,rn]=a;
+  stem='某数字正射影像北向上，X 轴向东，Y 轴向北。影像'+at('左上外角坐标 (X₀, Y₀) = ('+x+', '+y+') m','外角在首像元的左上边界。第 0 行、第 0 列的中心距边界各半个像元。','从给定外角到目标中心，横、纵方向各在编号上加 0.5。','左上外角 (X₀, Y₀)')+'，地面像元尺寸 '+at('GSD = '+g+' m/像素','每移动一个像元对应的地面距离，横、纵方向相同。','将中心位置距外角的像元数乘 '+g+'，换算为米。')+'。行、列号均从 0 起算，向右为列号递增方向，向下为行号递增方向。求列号 '+at('c = '+c,'列号决定横坐标。向右与 X 轴正向一致。','X = '+x+' + ('+c+' + 0.5) × '+g+'，单位为米。')+'、行号 '+at('r = '+rn,'行号决定纵坐标。向下与 Y 轴正向相反。','Y = '+y+' − ('+rn+' + 0.5) × '+g+'，单位为米。')+' 的像元中心地面坐标 (X, Y)。';
+  book='教材 p.265–267';slide='陶8.1 · 11–22';break
+ }
+ case 'stereo':{
+  const [h,k,g,x]=a;
+  stem='制作正射影像的立体配对片时，已知某点相对于基准面的高差 '+at('ΔZ = '+h+' m','取地面点高程减基准面高程。符号决定视差方向。','高差以米计，代入时按题给符号写成 '+par(h)+'，不取绝对值。')+'，人工视差系数 '+at('tan α = '+k,'已给出正切值，可直接使用。','地面水平位移 ΔX = ΔZ tan α = '+par(h)+' × '+k+'，单位为米。')+'，地面采样距离 '+at('GSD = '+g+' m/像素','每个像素对应的地面距离。','米换成像素需除以 GSD，ΔP = ΔX/'+g+'。')+'。若原像元列坐标为 '+at('x = '+x,'原列坐标用像素表示，行坐标不变。','按本题取样方向，x′ = '+x+' + ΔP。ΔP 为负时，取样位置向左移。')+'，按取样列坐标 x′ = x + ΔP 的约定，求有符号地面位移 ΔX、像素视差 ΔP 及取样列坐标 x′。';
+  book='教材 p.284–287';slide='陶8.4 · 4–11、19–20';break
+ }
+ default:throw Error('该练习缺少对应的读题说明')
+ }
+ return {stem,rows,book,slide,note}
+}
+function drRenderReading(r,show){
+ const data=drReading(r),prompt=$('#drFormal'),fold=$('#drMap'),items=$('#drUses'),refs=$('#drSources'),key=dr.tags[r.k][1];
+ // Content is composed solely of the fixed course templates and validated finite numbers.
+ prompt.innerHTML=data.stem.replace(/(<button\b[^>]*>(?:(?!<\/button>).)*<\/button>)([，、。])/g,'<span class="drPhrase">$1$2</span>');
+ const sorted=data.rows.map((row,i)=>({row,i,rank:row[3]??i})).sort((a,b)=>a.rank-b.rank);
+ items.innerHTML=sorted.map(({row,i})=>'<div class="drUse" tabindex="-1" id="drUse'+i+'"><div class="drSymbol">'+row[0]+'</div><div>'+row[1]+'</div><div class="drApply">'+row[2]+'</div></div>').join('');
+ set('#drNote',data.note);$('#drNote').hidden=!data.note;
+ fold.open=show;
+ const clear=()=>{for(const node of all('.drChosen',$('#drQuestion')))node.classList.remove('drChosen')};
+ fold.ontoggle=()=>{if(!fold.open)clear()};
+ prompt.onclick=e=>{
+  const btn=e.target.closest('button[data-given]');if(!btn)return;
+  const use=$('#drUse'+btn.dataset.given);
+  clear();fold.open=true;btn.classList.add('drChosen');use.classList.add('drChosen');
+  use.focus({preventScroll:true});use.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+ };
+ const book=make('a','drBook',data.book);book.href='#practice/'+key;
+ refs.replaceChildren(book);
+ const src=bank[key].files.find(([name,url])=>name===data.slide&&url.startsWith('ppt/'));
+ if(src){
+  const a=make('a','drSource','课件 '+data.slide+' ↗');
+  a.href=src[1];a.title=src[2];a.target='_blank';a.rel='noopener';refs.append(a)
+ }
+ set('#drRef',r.k==='bil'?'查看教材原题':/^q[567]-/.test(key)?'回看相关教材题':'回看对应知识点');
+}
 function drLoad(k,replace=false,mode='',saved=null){
  const last=shelf.get(k);
  if(saved||replace||!last){
@@ -1681,7 +1871,7 @@ function drLoad(k,replace=false,mode='',saved=null){
  }else page=last;
  if(mode)page.try=mode==='try';
  const {r,number}=page;drType.value=k;drHide();set('#drKind',(page.try?'独立练习':'例题讲解')+'　/　'+(number?'第 '+number+' 组':'错题重做'));
- set('#drTitle',dr.tags[k][0]);set('#drText',r.question);drFigure(r);
+ set('#drTitle',dr.tags[k][0]);set('#drText',r.question);drFigure(r);drRenderReading(r,!page.try);
  $('#drRef').href='#practice/'+dr.tags[k][1];set('#drPrecision','整数填准确值，角度可保留 2 位小数，其余至少 3 位或填分数。中间不取整。');
  $('#drExample').hidden=!page.try;$('#drTry').hidden=page.try;$('#drInputs').hidden=!page.try;$('#drFields').replaceChildren();$('#drPaint').replaceChildren();
  if(!page.try){drExplain(false);return}
