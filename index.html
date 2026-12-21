@@ -150,13 +150,67 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 }
 
 
+#answerArea{border:1px dashed #94bdb7;background:#f4faf9;border-radius:11px;padding:12px 14px;margin:8px 0 2px;color:#335361;font-size:.89rem;line-height:1.65}
+#answerArea.over,#practice.photoDrag #answerArea{background:#def4ed;border-color:#0a7166;outline:2px solid #80c9bb}
+#answerArea [hidden]{display:none!important}
+#answerArea button{font-size:.91rem}
+.photoTop,.photoCommands,#answerLight>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}
+#chooseAnswer{display:inline-flex;align-items:center;gap:7px;padding:9px 15px}
+#cameraAnswer{display:none}#photoGuide,#answerMsg:not(:empty){margin-top:7px}#photoGuide,#photoHint,#answerArea small{font-size:.83rem;color:#456169}
+#answerView{display:grid;grid-template-columns:115px minmax(0,1fr);gap:15px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #cee2df}
+#answerZoom{display:block;border:1px solid #c6dadb;padding:3px;overflow:hidden;height:auto;background:#fff;cursor:zoom-in;line-height:1.35}
+#answerZoom span{display:block;font-size:.78rem;margin:4px auto;color:#09645f}
+#answerImg{width:100%;height:76px;display:block;object-fit:contain;border-radius:5px}
+#answerName{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--ink)}
+.photoCommands{margin:6px 0;gap:6px}
+#answerArea .photoCommands button,#answerArea #photoUndo{padding:5px 10px;font-size:.84rem}
+#answerArea #photoUndo{margin-top:5px}
+#answerRemove{color:#914111}
+#answerMsg{color:#075c56;font-weight:600;overflow-wrap:anywhere}
+#answerMsg.caution{color:#94430e}
+#photoProgress{margin-top:12px}#photoProgress progress{display:block;width:100%;height:6px;margin:0;accent-color:#08786b}
+#answerPending{margin-top:10px}#answerPending label{font-weight:700;color:var(--ink)}#answerRead{font-size:1rem;margin:6px 0 0}
+#answerLight{background:white;color:var(--ink);border:0;border-radius:14px;padding:16px;max-width:96vw;max-height:94vh;box-sizing:border-box}
+#answerLight::backdrop{background:#0e273bc9}#answerLight>div{justify-content:space-between;margin-bottom:9px;position:sticky;top:0;background:white}
+#answerLight img{display:block;max-width:min(88vw,1400px);height:auto;min-width:min(72vw,620px)}
+#answerArea :focus-visible{outline:3px solid #d68e1c;outline-offset:2px}
+@media(max-width:760px),(pointer:coarse){#cameraAnswer{display:inline-flex;padding:9px 13px}#photoHint{font-size:.79rem}#answerArea{padding:10px}.photoTop{gap:7px}#answerView{grid-template-columns:90px minmax(0,1fr);gap:9px}#answerArea #chooseAnswer{padding:9px 11px}#answerArea .photoCommands button{padding:6px 8px}}
+@media print{#answerArea,#answerLight{display:none!important}}
 </style></head><body><header><div class="wrap mast"><div class="brand"><div class="kicker"><span class="mark" aria-hidden="true">◎</span> 期末复习　/　武汉大学　 ·　2026.12.18 — 12.27</div><h1>摄影测量学<span>图解与批改</span></h1><p>12 月 27 日考试　 ·　29 道指定原题　 ·　实习周 19:30 开始</p></div>
 <div class="progress"><div class="numbers"><div><strong id="dn">0</strong> / 9 <small>完成天数</small></div><div><strong id="qn">0</strong> / 29 <small>原题已会</small></div><div><strong id="tn">0</strong> / 22 <small>名词已会</small></div></div><progress id="prog" max="100" value="0"></progress><div class="status"><span id="done">已完成 0 个时段</span><span id="saving" aria-live="polite">本机保存</span></div></div></div></header><nav><div class="wrap" role="navigation" aria-label="复习板块"><a data-view="plan" href="#plan">日程</a><a data-view="fill" href="#fill">① 填空</a><a data-view="terms" href="#terms">② 名词解释</a><a data-view="short" href="#short">③ 简答</a><a data-view="methods" href="#methods">④ 计算综合</a><a data-view="questions" href="#questions">29 道原题</a><a data-view="routes" href="#routes">航线与矩阵</a><a data-view="derive" href="#derive">公式推导</a><a data-view="practice" href="#practice">作答批改</a><a data-view="drill" href="#drill">随机计算</a><a data-view="calc" href="#calc">上传计算题</a><a data-view="mock" href="#mock">模拟卷</a><a data-view="errors" href="#errors">错题</a><a data-view="sources" href="#sources">资料</a></div></nav><main class="wrap"><section id="practice" class="panel" hidden>
-<div class="intro flexhead"><div><h2>输入答案批改</h2><p>简答题可以先写一部分。提交后会保留原稿，并按你的表述补足卷面答案。分数仅供练习。</p></div><button class="helpBtn">了解批改方式</button></div>
+<div class="intro flexhead"><div><h2>输入答案批改</h2><p>可以打字、上传答案照片或粘贴截图。先核对识别文字，再提交批改，生成按你写法整理的卷面答案。</p></div><button class="helpBtn">了解批改方式</button></div>
 <div class="pickRow"><label>选择题组<select id="pool"></select></label><label>选择题目<select id="item"></select></label><button id="rand">随机抽题</button></div>
 <div class="cols pracCols"><div class="box">
 <div class="overline" id="pracSource"></div><h2 id="pracTitle"></h2><div id="prompt"></div>
-<label class="lbl" for="myAnswer">我的答案 <small id="draftInfo">本机自动保存</small></label><textarea id="myAnswer" rows="6" maxlength="8000" placeholder="按自己的理解写，可分点、换行、输入公式。Ctrl + Enter 提交批改。"></textarea>
+<label class="lbl" for="myAnswer">我的答案 <small id="draftInfo">本机自动保存</small></label>
+<div id="answerArea" aria-label="图片作答">
+ <div class="photoTop">
+  <button type="button" id="chooseAnswer" class="primary" aria-controls="answerFile"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>上传答案图片</button>
+  <button type="button" id="cameraAnswer" aria-controls="answerCamera">拍照作答</button>
+  <input id="answerFile" type="file" hidden accept="image/png,image/jpeg,image/webp,image/bmp,image/avif,image/heic,image/heif" aria-label="选择答案图片">
+  <input id="answerCamera" type="file" accept="image/*" capture="environment" hidden aria-label="拍摄本题答案">
+  <span id="photoHint">也可以粘贴截图或将图片拖到这里</span>
+ </div>
+ <p id="photoGuide">选图后在本机识别，首次需下载约 21 MB。请核对手写字、公式和上下标后再提交。</p>
+ <div id="answerView" hidden>
+  <button type="button" id="answerZoom" aria-label="放大查看答案图片"><img id="answerImg" alt="当前题目的答案预览"><span>放大查看</span></button>
+  <div class="photoTools">
+   <strong id="answerName"></strong>
+   <div class="photoCommands"><button id="answerOCR" type="button">重新识别</button><button id="answerTurn" type="button">旋转 90°</button><button id="answerRemove" type="button">移除图片</button></div>
+   <small>换题或刷新会清除图片，已填入的文字随草稿保存。</small>
+  </div>
+ </div>
+ <div id="photoProgress" hidden><progress id="photoBar" max="100" aria-label="图片识别进度"></progress></div>
+ <p id="answerMsg" role="status" aria-live="polite"></p>
+ <div id="answerPending" hidden>
+  <label for="answerRead">图片识别结果 · 可修改</label>
+  <textarea id="answerRead" rows="4" spellcheck="false"></textarea>
+  <div class="photoCommands"><button type="button" class="primary" id="photoAppend">追加到答案</button><button id="photoReplace" type="button">替换原答案</button><button id="photoKeep" type="button">保留原稿</button></div>
+ </div>
+ <button type="button" id="photoUndo" hidden>撤销填入</button>
+</div>
+<dialog id="answerLight" aria-label="答案图片大图"><div><b>答案原图</b><button type="button" id="closeAnswer">关闭</button></div><img alt="放大查看本题答案"></dialog>
+<textarea id="myAnswer" rows="6" maxlength="8000" placeholder="直接输入，或上传答案图片自动填入。在这里核对、修改后按 Ctrl + Enter 提交批改。"></textarea>
 <div class="bar"><button id="checkText" class="primary">提交批改</button><button id="myVersion">按我的写法生成卷面版</button><button id="aiText" class="ai">AI 复核</button><button id="againText">重新作答</button><button id="nextText">下一题 →</button></div>
 <div class="muted">按采分点给整数分。卷面版在本机生成，公式和否定句建议复查。AI 复核可另选。</div></div>
 <aside><div class="box tint"><h3>这道题怎么练</h3><p id="how"></p></div><div class="box"><h3>来源与回查</h3><div class="links" id="look"></div><p class="muted">PPTX 按标注的页码查看。先答后查。</p></div><div class="box warm"><h3>上次练习</h3><div id="lastTry"></div></div></aside></div>
@@ -189,7 +243,7 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 <p>题目截图、照片或 TXT</p><img id="problemImg" alt="题目预览" hidden><div class="bar"><button id="problemOCR" hidden>识别题图文字</button><button id="problemRemove" hidden>移除题目</button></div><small id="problemMsg" role="status"></small></div>
 <div class="drop" id="workArea"><label class="uploadBtn" for="workFile">＋ 上传我的解答</label><input type="file" id="workFile" accept="image/png,image/jpeg,image/webp,.txt" class="visfile">
 <p>手写解答、草稿或 TXT，选填</p><img id="workImg" alt="解答预览" hidden><div class="bar"><button id="workOCR" hidden>识别解答文字</button><button id="workRemove" hidden>移除解答</button></div><small id="workMsg" role="status"></small></div></div>
-<p class="muted" id="ocrGuide">支持 JPG、PNG、WebP、TXT，也可拖入文件。图片留在当前页，刷新即清除。双击同目录的“启动拍题批改.cmd”可开启本机识图。照片、公式和手写数字请务必复查。</p>
+<p class="muted" id="ocrGuide">支持 JPG、PNG、WebP、TXT 和拖放。选图后在本机识别，刷新即清除图片。先核对手写字、公式和数字，再确认计算条件。</p>
 <label class="lbl" for="problem">题干或已知条件</label><textarea id="problem" rows="3" maxlength="8000" placeholder="可粘贴题目。例如，四角按行是 102、112、118、126，向右 1/4，向下 1/4，求灰度。"></textarea>
 <div class="bar"><button id="parse" class="primary">识别题型并提取条件</button><button id="clearMath">清空本题</button><span id="parseMsg" role="status"></span></div></div>
 <div class="box"><h3>②　确认题型与数值</h3><div class="bar mathbar"><select id="mathType" aria-label="计算题型"></select><button id="demo">填入示例题</button><button id="drFromCalc" class="primary">按题型随机练</button></div><p class="muted" id="typeHint"></p><div id="known"></div>
@@ -201,7 +255,7 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 <dialog id="aiBox"><div class="flexhead"><h2 id="aiHead">批改方式</h2><button id="aiClose">关闭 ×</button></div><p class="mode helperState">本地模式</p>
 <div id="aiContext" hidden><label class="lbl" for="aiPacket">本题复核材料</label><textarea id="aiPacket" readonly rows="7"></textarea><p id="attachCount"></p><div class="bar"><button id="copyA">复制到 ChatGPT 复核</button><button id="wordA" class="ai">导出图文复核单（Word）</button><button id="sendA" class="primary">确认发送给 OpenAI 批改</button></div><small id="aiTip"></small><div id="aiResult" role="status"></div></div>
 <h3>本地批改 · 不需要密钥</h3><p>文本题按子项累计整数分。比较题中，方法名、优点和局限可以分别得分，重复表述不重复加分。青绿色标明已得分的内容，橙色标明还可以补的内容。分值用于练习，由本页设定。计算题按数值栏逐步重算。对数学等价式、长句和伪代码，建议结合参考答案复查。</p>
-<h3>本机识图 · Windows</h3><p>双击项目根目录的「启动拍题批改.cmd」，保留弹出的本机服务窗口，在自动打开的打卡页选“上传计算题”。Windows 识别印刷文字，确认提取的数字后再批改。结束时关闭服务窗口。只打开 HTML 也能看图、填条件和打分。</p>
+<h3>图片作答 · 本机识别</h3><p>在“作答批改”里点“上传答案图片”，也可以粘贴截图、拖入照片。建议每次只截一题的答案，保持画面清晰、方向端正。识别文字可修改，有草稿时可选追加或替换。普通批改只看答案框里的文字。图形、手写推导和上下标请手动核对，必要时附图复核。</p><p>网页首次用到识别时会下载约 21 MB 模型。图片留在当前页内存，切换题目或刷新会清除图片。完整离线版已内置模型。“启动拍题批改.cmd”还可以开启 Windows 识图。<a id="ocrNotices" target="_blank" rel="noopener" href="assets/ocr/10a5ea482a90/NOTICE.txt">识别组件与许可</a></p>
 <h3>AI 复核 · 两种选择</h3><p>在本次对话复核可复制文字并另外附图，或用“导出图文复核单”把图文打包到一个 Word 文件再发回来。也可在电脑上自行设置 OPENAI_API_KEY 环境变量并重新启动拍题工具，选择需要复核的题，确认发送。可用 OPENAI_MODEL 指定支持图片的模型。</p>
 <p>仅确认后会把当前题干、作答、对应要点及所选图片送往 OpenAI API，可能产生独立费用。密钥不会写入网页。请先遮去个人信息。</p></dialog>
 <section class="panel" id="plan"><div class="actions"><a class="goText" href="#practice"><b>✎　输入答案批改</b><span>逐项核分，生成我的卷面版</span></a><a class="goMath" href="#drill"><b>↻　随机计算练习</b><span>先看例题，再换数自己算</span></a><a class="goErr" href="#errors"><b>↻　错题复练</b><span id="errCount">浏览作答记录</span></a></div><div class="paperRow"><a href="#fill"><small>01</small>填空</a><a href="#terms"><small>02</small>名词解释</a><a href="#short"><small>03</small>简答</a><a href="#methods"><small>04</small>计算与综合</a></div><div class="uiSub"><a href="#questions">29 道指定原题</a><a href="#questions/s23">直达 p264</a><a href="#routes">航线涂块</a><a href="#derive">12 类公式推导</a><a href="#mock">90 分钟模拟卷</a></div><div class="week"><a class="date" data-day="18" href="#plan/18"><small>周五</small><b>12.18</b><span id="date18">0 / 3</span></a><a class="date" data-day="19" href="#plan/19"><small>周六</small><b>12.19</b><span id="date19">0 / 5</span></a><a class="date" data-day="20" href="#plan/20"><small>周日</small><b>12.20</b><span id="date20">0 / 5</span></a><a class="date" data-day="21" href="#plan/21"><small>周一</small><b>12.21</b><span id="date21">0 / 3</span></a><a class="date" data-day="22" href="#plan/22"><small>周二</small><b>12.22</b><span id="date22">0 / 3</span></a><a class="date" data-day="23" href="#plan/23"><small>周三</small><b>12.23</b><span id="date23">0 / 3</span></a><a class="date" data-day="24" href="#plan/24"><small>周四</small><b>12.24</b><span id="date24">0 / 3</span></a><a class="date" data-day="25" href="#plan/25"><small>周五</small><b>12.25</b><span id="date25">0 / 3</span></a><a class="date" data-day="26" href="#plan/26"><small>周六</small><b>12.26</b><span id="date26">0 / 3</span></a><a data-day="27" class="date" href="#plan/27"><small>周日</small><b>12.27</b><span>考试</span></a></div><article class="day" data-date="18"><div class="dayhead"><div><div class="overline">12 月 18 日　周五　 /　 净学习 1 小时 30 分</div><h2>先拿下第 5 章四题</h2><p>重采样、双线性内插、角点、Hough 参数空间</p></div><a class="next" href="#plan/19">下一天 →</a></div>
@@ -1249,7 +1303,7 @@ for(const z of all('[data-quick]')){
 const pool=$('#pool'),item=$('#item');
 for(const g of [...new Set(ids.map(k=>bank[k].g))])pool.add(new Option(g+' · '+ids.filter(k=>bank[k].g===g).length+' 题',g));
 function renderQ(code){
- if(!ids.includes(code))code=ids[0];id=code;const q=bank[code];pool.value=q.g;item.replaceChildren();
+ if(!ids.includes(code))code=ids[0];if(code!==id)photoAnswer.reset();id=code;const q=bank[code];pool.value=q.g;item.replaceChildren();
  for(const k of ids.filter(k=>bank[k].g===q.g))item.add(new Option(bank[k].t+(k[0]==='q'?'　教材原图':''),k));
  item.value=id;$('#myAnswer').value=state.draft[id]||'';$('#fb').replaceChildren();$('.refanswer').open=false;
  set('#pracSource',q.g+'　/　本题 '+q.max+' 分');set('#pracTitle',q.t);showPaper($('#prompt'),code);showSolution($('#model'),code);
@@ -1268,8 +1322,8 @@ $('#rand').onclick=()=>{const group=ids.filter(k=>bank[k].g===pool.value&&k!==id
 $('#nextText').onclick=()=>jump('practice/'+ids[(ids.indexOf(id)+1)%ids.length]);
 $('#myAnswer').oninput=ev=>{saveDraft(id,ev.target.value);$('#fb').replaceChildren();clearVersion();set('#draftInfo',safe?'草稿已保存':'仅本次有效')};
 $('#myAnswer').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('#checkText').click()};
-$('#checkText').onclick=()=>feedback(id,$('#myAnswer').value,$('#fb'));
-$('#againText').onclick=()=>{if($('#myAnswer').value&&!confirm('清空这次草稿重新作答？上次批改记录会保留。'))return;saveDraft(id,'');renderQ(id);$('#myAnswer').focus()};
+$('#checkText').onclick=()=>{if(photoAnswer.check())feedback(id,$('#myAnswer').value,$('#fb'))};
+$('#againText').onclick=()=>{if(($('#myAnswer').value||photoAnswer.has())&&!confirm('清空本题草稿和答案图片？上次批改记录会保留。'))return;photoAnswer.reset();saveDraft(id,'');renderQ(id);$('#myAnswer').focus()};
 $('#aiText').onclick=()=>askAI(id,$('#myAnswer').value);
 all('#terms .term').forEach(v=>{
  const k=$inside(v);function $inside(p){return p.querySelector('input[data-k]').dataset.k}
@@ -1313,6 +1367,7 @@ $('#dumpErr').onclick=()=>{
 
 const type=$('#mathType'),ptext=$('#problem'),work=$('#work'),result=$('#mathFb'),ok=$('#confirmData');
 let images={problem:null,work:null},currentJob={problem:0,work:0},calcSerial=0;
+const readNumber={problem:0,work:0};
 for(const [k,o] of Object.entries(defs))type.add(new Option(o.name,k));
 type.add(new Option('其他题型 · 开放批改','custom'));
 function values(area){return all('#'+area+' input').map(a=>a.value.trim())}
@@ -1333,7 +1388,7 @@ function parseProblem(){
  set('#parseMsg',o?'建议题型为“'+o.name+'”。识别到 '+vals.filter(Number.isFinite).length+' / '+o.labels.length+' 项，请对照原题补齐或修改。':'没有把握自动选择题型。可手动选模板填数据，或交给 AI 复核。')
 }
 $('#parse').onclick=parseProblem;
-function removeImage(which){currentJob[which]++;const img=$('#'+which+'Img');img.removeAttribute('src');img.hidden=true;$('#'+which+'File').value='';$('#'+which+'Remove').hidden=$('#'+which+'OCR').hidden=true;images[which]=null;set('#'+which+'Msg','');if(which==='problem')ok.checked=false}
+function removeImage(which){currentJob[which]++;$('#'+which+'OCR').disabled=false;const img=$('#'+which+'Img');img.removeAttribute('src');img.hidden=true;$('#'+which+'File').value='';$('#'+which+'Remove').hidden=$('#'+which+'OCR').hidden=true;images[which]=null;set('#'+which+'Msg','');if(which==='problem')ok.checked=false}
 function clearMath(){removeImage('problem');removeImage('work');ptext.value='';work.value='';set('#parseMsg','');set('#workStatus','');setup()}
 function hasMath(){return !!(ptext.value||work.value||images.problem||images.work||values('known').some(Boolean)||values('answers').some(Boolean))}
 $('#clearMath').onclick=()=>{if(!hasMath()||confirm('清空当前题目、图片和分步栏？已批改记录会保留。'))clearMath()};
@@ -1374,6 +1429,256 @@ function gradeMath(only){
 }
 function loadMath(v,retry){clearMath();type.value=v.type;ptext.value=v.problem;work.value=retry?'':v.work;setup(v.known,retry?[]:v.ans)}
 $('#checkMath').onclick=()=>gradeMath(false);$('#showSteps').onclick=()=>gradeMath(true);
+/* Answer photos: lazy browser OCR. Only numbered weight files are fetched. */
+const photoText=(()=>{
+ const pack={"hash": "10a5ea482a903ec279968d87ec317897f1f7e88126fa1cf71cec542681cda9f0", "root": "assets/ocr/10a5ea482a90/", "size": 21559681, "chunks": 14, "unpacked": 33090770};
+ function visionThread(){
+  let engine;
+  const use=(bytes,type='text/javascript')=>URL.createObjectURL(new Blob([bytes],{type}));
+  async function init(compressed,info){
+   if(!self.OffscreenCanvas||!self.DecompressionStream||!self.crypto?.subtle)throw Error('unsupported');
+   const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',compressed)),c=>c.toString(16).padStart(2,'0')).join('');
+   if(hex!==info.hash)throw Error('bad-data');
+   const zip=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+   const raw=await new Response(zip).arrayBuffer();
+   if(raw.byteLength!==info.unpacked)throw Error('bad-data');
+   let offset=28;
+   const [js,mjs,wasm,det,rec,dictionary]=Array.from(new Uint32Array(raw,0,7),n=>{
+    const a=new Uint8Array(raw,offset,n);offset+=n;return a
+   });
+   const lib=use(js),moduleFile=use(mjs),wasmFile=use(wasm,'application/wasm');
+   try{
+    importScripts(lib);
+    self.ort.env.wasm.initTimeout=22000;
+    engine=await self.PhotogrammetryOCR.create({models:{detection:det,recognition:rec},dictionary:new TextDecoder().decode(dictionary),numThreads:1,runtime:'wasm',wasmPaths:{mjs:moduleFile,wasm:wasmFile}});
+   }finally{URL.revokeObjectURL(lib);URL.revokeObjectURL(moduleFile);URL.revokeObjectURL(wasmFile)}
+  }
+  self.onmessage=async ({data})=>{
+   try{
+    if(data.pack){await init(data.pack,data.info);postMessage({stage:'ready'});return}
+    const bm=await createImageBitmap(data.image);
+    const scale=Math.min(2.5,Math.max(1,1080/Math.max(bm.width,bm.height))),w=Math.round(bm.width*scale),h=Math.round(bm.height*scale);
+    const pad=22,canvas=new OffscreenCanvas(w+2*pad,h+2*pad),ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bm,pad,pad,w,h);bm.close();
+    const input=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const recognized=await engine.recognize(input,{maxSideLen:Math.min(1280,Math.max(w,h)+2*pad),detThreshold:.26,detBoxThreshold:.5,unclipRatio:1.55});
+    const lines=recognized.lines.filter(l=>l.text.trim()&&l.confidence>=.34);
+    const weak=lines.filter(l=>l.confidence<.8).length;
+    postMessage({stage:'result',text:lines.map(l=>l.text.trim()).join('\n'),weak});
+   }catch(err){postMessage({stage:'failure',reason:String(err.message||err).slice(0,180)})}
+  }
+ }
+ let instance=null,queue=Promise.resolve(),idle;
+ function close(){
+  clearTimeout(idle);if(instance)instance.terminate();instance=null
+ }
+ async function weights(report){
+  const embedded=document.getElementById('answerModel');
+  const bytes=new Uint8Array(pack.size);
+  if(embedded){
+   report('正在读取本机识别模型…');
+   const encoded=embedded.textContent;
+   for(let pos=0;pos<encoded.length;pos+=262144){
+    const piece=atob(encoded.slice(pos,pos+262144)),at=pos/4*3;
+    for(let i=0;i<piece.length;i++)bytes[at+i]=piece.charCodeAt(i)
+   }
+   return bytes.buffer
+  }
+  let next=0,done=0;
+  const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),150000);
+  const update=()=>report('正在加载识别模型（首次约 21 MB）　'+Math.round(done/pack.size*100)+'%');
+  update();
+  try{
+   async function readPart(){
+    while(next<pack.chunks){
+     const index=next++,pos=index*1572864,size=Math.min(pack.size-pos,1572864);
+     for(let n=0;n<=1;n++){
+      try{
+       const resp=await fetch(new URL(pack.root+index+'.bin',location.href),{cache:n?'reload':'force-cache',signal:ctrl.signal,credentials:'omit',mode:'same-origin',redirect:'error'});
+       if(!resp.ok)throw Error('network');
+       const block=await resp.arrayBuffer();
+       if(block.byteLength!==size)throw Error('bad-data');
+       bytes.set(new Uint8Array(block),pos);done+=size;update();break
+      }catch(e){if(n||ctrl.signal.aborted)throw Error('network')}
+     }
+    }
+   }
+   await Promise.all([readPart(),readPart(),readPart(),readPart()]);
+   return bytes.buffer
+  }finally{clearTimeout(stop);ctrl.abort()}
+ }
+ function step(worker,msg,transfer,report){
+  return new Promise((resolve,reject)=>{
+   const end=setTimeout(()=>reject(Error('timeout')),100000);
+   const finish=(data,err)=>{clearTimeout(end);worker.onmessage=worker.onerror=null;err?reject(err):resolve(data)};
+   worker.onerror=e=>{e.preventDefault();finish(null,Error('worker'))};
+   worker.onmessage=({data})=>{
+    if(data.stage==='lines'){report('正在识别第 '+(data.done+1)+' / '+data.count+' 个文字区域…');return}
+    if(data.stage==='failure')finish(null,Error(data.reason));else finish(data)
+   };
+   worker.postMessage(msg,transfer)
+  })
+ }
+ async function scan(blob,report,current){
+  if(!current())return;
+  clearTimeout(idle);
+  try{
+   if(!instance){
+    if(!self.Worker||!self.WebAssembly||!self.OffscreenCanvas||!self.DecompressionStream||!self.crypto?.subtle)throw Error('unsupported');
+    const model=await weights(report);
+    if(!current())return;
+    report('正在启动本机识别…');
+    const url=URL.createObjectURL(new Blob(['('+visionThread.toString()+')()'],{type:'text/javascript'}));
+    try{instance=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    await step(instance,{pack:model,info:pack},[model],report)
+   }
+   if(!current())return;
+   report('正在查找图片中的文字…');
+   const out=await step(instance,{image:blob},[],report);
+   return {text:out.text,weak:out.weak}
+  }catch(err){
+   close();
+   if(err.message==='network'||err.message==='bad-data')throw Error('识别模型未能加载。请联网后重试，或使用完整版离线 HTML。');
+   if(err.message==='too-many-lines')throw Error('图片中文字过多，请只截取这一题的答案。');
+   if(err.message==='timeout')throw Error('识别超时。请裁剪答案区域后重试。');
+   throw Error('本机识别未能启动。请使用新版 Chrome 或 Edge 重试，也可以保留原图做 AI 复核。')
+  }finally{if(instance)idle=setTimeout(close,240000)}
+ }
+ return (blob,report,current)=>{
+  const pending=queue.then(()=>scan(blob,report,current));
+  queue=pending.catch(()=>{});return pending
+ }
+})();
+/* Per-question photo. Only the editable draft is persisted. */
+const photoAnswer=(()=>{
+ const field=$('#myAnswer'),view=$('#answerView'),image=$('#answerImg'),feedback=$('#answerMsg'),panel=$('#answerPending'),preview=$('#answerRead'),bar=$('#photoBar'),zone=$('#answerArea'),light=$('#answerLight'),practice=$('#practice');
+ const max=field.maxLength;
+ let serial=0,current=null,busy=false,undo=null;
+ function say(s,alert=false){feedback.textContent=s;feedback.classList.toggle('caution',alert)}
+ function progress(active){
+  busy=active;$('#aiText').disabled=active&&!current;zone.setAttribute('aria-busy',String(active));$('#photoProgress').hidden=!active;
+  bar.removeAttribute('value');$('#answerOCR').disabled=active;$('#answerTurn').disabled=active&&!current;
+ }
+ function dismiss(){preview.value='';panel.hidden=true}
+ function forget(){undo=null;$('#photoUndo').hidden=true}
+ function reset(message=''){
+  serial++;current=null;progress(false);dismiss();forget();
+  view.hidden=true;image.removeAttribute('src');set('#answerName','');$('#answerFile').value='';$('#answerCamera').value='';
+  if(light.open)light.close();light.querySelector('img').removeAttribute('src');
+  practice.classList.remove('photoDrag');say(message)
+ }
+ function edit(text){
+  field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ field.addEventListener('input',forget);
+ function apply(text,desc){
+  const was=field.value;
+  if(text.length>max){say('填入后将超过 '+max+' 字。请先删减识别结果或原稿。',true);return}
+  if(!text.trim()){say('没有可填入的文字，请检查图片或重新识别。',true);return}
+  dismiss();
+  if(text!==was){edit(text);undo=was;$('#photoUndo').hidden=false}
+  say(desc+'核对后即可提交批改。')
+ }
+ $('#photoUndo').onclick=()=>{if(undo===null)return;const text=undo;edit(text);say('已恢复填入前的答案。图片仍可重新识别。')};
+ $('#photoAppend').onclick=()=>{
+  if(!preview.value.trim())return say('请先填写要追加的文字。',true);
+  apply([field.value.trimEnd(),preview.value.trim()].filter(Boolean).join('\n'),'识别文字已追加。')
+ };
+ $('#photoReplace').onclick=()=>apply(preview.value.trim(),'已使用识别文字。');
+ $('#photoKeep').onclick=()=>{dismiss();say('已保留原稿。本地批改只按下方答案框中的文字计分。')};
+ $('#answerRemove').onclick=()=>reset('图片已移除，答案框的文字已保留。');
+ $('#answerZoom').onclick=()=>{if(current){light.querySelector('img').src=current.data;light.showModal();light.scrollTop=0}};
+ $('#closeAnswer').onclick=()=>light.close();
+ light.onclick=ev=>{if(ev.target===light)light.close()};
+ light.onclose=()=>light.querySelector('img').removeAttribute('src');
+ const valid=(k,code)=>serial===k&&code===id&&!practice.hidden;
+ async function read(){
+  if(!current)return;
+  const item=current,job=++serial,code=item.code,was=field.value;
+  const live=()=>valid(job,code)&&current===item;
+  dismiss();progress(true);say('正在准备识别…');
+  const status=t=>{
+   if(!live())return;
+   const m=t.match(/(\d+)%/);if(m)bar.value=+m[1];else bar.removeAttribute('value');
+   say(t)
+  };
+  try{
+   let result;
+   try{result=await photoText(item.blob,status,live)}
+   catch(e){
+    if(!live())return;
+    if(!connected)throw e;
+    status('切换到已连接的 Windows 本机识别…');
+    result=await local('ocr',{data:item.data})
+   }
+   if(!live())return;
+   const text=result?.text?.trim();
+   if(!text){say('没有识别到清晰文字。请裁剪到答案区域、转正图片后重试，或用“AI 复核”附上原图。',true);return}
+   const msg=result.weak?'有 '+result.weak+' 处文字把握较低。':'识别完成。';
+   if(text===field.value.trim()){say(msg+' 识别文字与当前答案一致。请核对后提交。');return}
+   if(!field.value.trim()&&field.value===was&&text.length<=max){apply(text,msg+'已填入下方答案框。');return}
+   preview.value=text;panel.hidden=false;
+   say(text.length>max?'识别结果超过 '+max+' 字。请先精简，再填入答案。':msg+' 原稿已保留，请选择怎样使用识别结果。',!!result.weak)
+  }catch(e){if(live())say(e.message||'识别中断，请重试或手动输入。',true)}
+  finally{if(live())progress(false)}
+ }
+ async function load(file,angle=0){
+  if(!file||practice.hidden)return;
+  if(!/^image\/(?:png|jpeg|jpg|webp|bmp|avif|heic|heif)$/i.test(file.type)&&!(file.type===''&&/\.(png|jpe?g|webp|avif|bmp|heic|heif)$/i.test(file.name))){
+   say('请选择 JPG、PNG 或 WebP 格式的答案图片。',true);return
+  }
+  if(file.size>15*1024*1024){say('图片超过 15 MB。请截取作答区域后再试。',true);return}
+  const code=id,k=++serial,live=()=>valid(k,code);
+  say('正在读取答案图片…');progress(true);$('#answerTurn').disabled=true;$('#aiText').disabled=true;
+  let bm;
+  try{
+   bm=await createImageBitmap(file);
+   if(!live())return;
+   const s=Math.min(1,2200/Math.max(bm.width,bm.height)),w=Math.max(1,Math.round(bm.width*s)),h=Math.max(1,Math.round(bm.height*s));
+   const cv=document.createElement('canvas');cv.width=angle%2?h:w;cv.height=angle%2?w:h;
+   const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+   ctx.translate(cv.width/2,cv.height/2);ctx.rotate(angle*Math.PI/2);ctx.drawImage(bm,-w/2,-h/2,w,h);
+   bm.close();bm=null;
+   let data=cv.toDataURL('image/jpeg',.92);if(data.length>5500000)data=cv.toDataURL('image/jpeg',.76);
+   if(!data.startsWith('data:image/jpeg;base64,')||data.length>5500000)throw Error('decode');
+   const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',.94));if(!live())return;
+   if(!blob)throw Error('decode');
+   current={code,file,angle,data,blob};dismiss();view.hidden=false;image.src=data;
+   set('#answerName',(file.name||'答案图片')+' · '+cv.width+' × '+cv.height);
+   $('#fb').replaceChildren();forget();await read()
+  }catch(e){
+   if(live())say('这张图未能打开。请转为 JPG 或 PNG 再试。'+(current?'当前仍保留上一张图片。':''),true)
+  }finally{if(bm)bm.close();if(live())progress(false)}
+ }
+ $('#answerOCR').onclick=read;
+ $('#answerTurn').onclick=()=>{if(current)load(current.file,(current.angle+1)%4)};
+ for(const [button,input] of [['#chooseAnswer','#answerFile'],['#cameraAnswer','#answerCamera']]){
+  $(button).onclick=()=>$(input).click();
+  $(input).onchange=e=>{const file=e.target.files[0];e.target.value='';load(file)}
+ }
+ function ready(){return !practice.hidden&&!light.open&&!$('#aiBox').open&&!document.querySelector('dialog[open]')}
+ document.addEventListener('paste',e=>{
+  if(!ready())return;
+  const file=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'));
+  if(file){e.preventDefault();load(file)}
+ });
+ const filesIn=ev=>Array.from(ev.dataTransfer?.types||[]).includes('Files');
+ practice.addEventListener('dragover',e=>{if(ready()&&filesIn(e)){e.preventDefault();practice.classList.add('photoDrag')}});
+ practice.addEventListener('dragleave',e=>{if(!practice.contains(e.relatedTarget))practice.classList.remove('photoDrag')});
+ practice.addEventListener('drop',e=>{
+  practice.classList.remove('photoDrag');if(!ready()||!filesIn(e))return;
+  e.preventDefault();if(e.dataTransfer.files.length>1){say('每次选择一张。多页答案可逐张识别并追加文字。',true);return}
+  load(e.dataTransfer.files[0])
+ });
+ function check(){
+  if(!panel.hidden){say('请先选择追加、替换或保留原稿，再提交批改。',true);panel.scrollIntoView({block:'nearest'});return false}
+  if(busy){say('图片仍在识别。完成后请先核对文字。');return false}
+  if(current&&!field.value.trim()){say('答案框还没有文字。请重新识别或手动填写，也可以点“AI 复核”带图复核。',true);zone.scrollIntoView({block:'nearest'});return false}
+  return true
+ }
+ return {check,reset,has:()=>!!current||busy,photo:code=>current?.code===code&&id===code&&!practice.hidden?current.data:null}
+})();
 let connection=null,connected=false,api=false;
 const match=location.hash.match(/^#helper\/(\d{4,5})\/([a-f0-9]{48})$/);
 try{if(match){connection={port:match[1],token:match[2]};sessionStorage.setItem('review-local-session',JSON.stringify(connection))}else connection=JSON.parse(sessionStorage.getItem('review-local-session')||'null')}catch{}
@@ -1386,19 +1691,33 @@ async function local(action,payload){
 }
 async function status(){
  if(connection)try{const h=await local('ping',{});connected=!!h.ocr;api=!!h.ai}catch{}
- all('.helperState').forEach(el=>el.textContent=(connected?'已连接 Windows 识图':'本地手填模式')+'　·　'+(api?'AI 可选':'AI 可复制复核'));
- if(connected)set('#ocrGuide','Windows 识图已连接。上传后在本机识别，文字会填到相应栏位。请核对题图、公式和分步数值。手写较难识别时可用 AI 看图复核。')
+ all('.helperState').forEach(el=>el.textContent=(connected?'已连接 Windows 识图':'浏览器本机识图')+'　·　'+(api?'AI 可选':'AI 可复制复核'));
+ if(connected)set('#ocrGuide','Windows 识图已连接。计算题先用本机工具识别，未读到文字时尝试浏览器模型。请核对题图、公式和分步数值。手写较难识别时可用 AI 看图复核。')
 }
 async function recognize(which){
  const job=currentJob[which],pic=images[which],msg='#'+which+'Msg';if(!pic)return;
- if(!connected){set(msg,'当前可对照图片填数值。自动识别须从启动工具打开。');help();return}
- set(msg,'正在本机识别…');let orig=$('#'+which).value;
- try{let res=await local('ocr',{data:pic});if(job!==currentJob[which])return;
- if(!res.text?.trim())throw Error('未读到文字，试试更清晰的裁剪图或手动输入。');
- if($('#'+which).value!==orig&&!confirm('是否以识别文字覆盖新输入的文字？'))return;
- $('#'+which).value=res.text.trim().slice(0,8000);set(msg,'识别完成，提交前请逐项核对。');
- if(which==='problem'){parseProblem();if(work.value&&defs[type.value])takeWork()}else if(defs[type.value])takeWork()
- }catch(e){if(job===currentJob[which])set(msg,e.message)}
+ const n=++readNumber[which],live=()=>job===currentJob[which]&&n===readNumber[which];
+ const input=$('#'+which),orig=input.value,btn=$('#'+which+'OCR');
+ btn.disabled=true;set(msg,'正在准备识别…');
+ try{
+  let res;
+  if(connected)try{res=await local('ocr',{data:pic})}catch{}
+  if(!live())return;
+  if(!res?.text?.trim()){
+   const binary=atob(pic.split(',')[1]);
+   const blob=new Blob([Uint8Array.from(binary,c=>c.charCodeAt(0))],{type:'image/jpeg'});
+   res=await photoText(blob,t=>{if(live())set(msg,t)},live)
+  }
+  if(!live())return;
+  const text=res?.text?.trim();
+  if(!text)throw Error('没有识别到清晰文字，请裁剪题目或解答区域后再试。');
+  if(input.value===text){set(msg,'与现有文字一致，请逐项核对。');return}
+  if(input.value.trim()&&!confirm('是否用新识别的文字替换现有内容？')){set(msg,'已保留原来的文字。');return}
+  input.value=text.slice(0,input.maxLength>0?input.maxLength:8000);
+  set(msg,(input.value.length<text.length?'文字过长，已截取前段。':'识别完成。')+'请核对文字、公式及分步数值。');
+  if(which==='problem'){parseProblem();if(work.value&&defs[type.value])takeWork()}else if(defs[type.value])takeWork()
+ }catch(e){if(live())set(msg,e.message)}
+ finally{if(live())btn.disabled=false}
 }
 async function loadFile(which,file){
  if(!file)return;const msg='#'+which+'Msg',input=$('#'+which);
@@ -1414,7 +1733,7 @@ async function loadFile(which,file){
  const ratio=Math.min(2200/Math.max(b.width,b.height),1),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(b.width*ratio));canvas.height=Math.max(1,Math.round(b.height*ratio));let ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(b,0,0,canvas.width,canvas.height);b.close();
  const data=canvas.toDataURL('image/jpeg',.9);
  if(data.length>5500000)throw Error('too big');images[which]=data;const img=$('#'+which+'Img');img.src=data;img.hidden=false;$('#'+which+'Remove').hidden=false;$('#'+which+'OCR').hidden=false;
- set(msg,'已读取 '+file.name+'。点击图片放大。');if(connected)await recognize(which);else set(msg,'已加载图片。请对照填数值，或从“启动拍题批改.cmd”开启自动识别。')
+ set(msg,'已读取 '+file.name+'。点击图片放大。');await recognize(which)
  }catch{set(msg,'文件没有读成功，请换清晰的截图或文本。')}
 }
 for(const which of ['problem','work']){
@@ -1428,20 +1747,21 @@ document.addEventListener('paste',ev=>{if($('#calc').hidden||$('#aiBox').open)re
 
 const modal=$('#aiBox');
 let photos=[];
+modal.addEventListener('close',()=>{photos=[]});
 function help(){set('#aiHead','批改方式与图片识别');$('#aiContext').hidden=true;if(!modal.open)modal.showModal();modal.scrollTop=0}
 all('.helpBtn').forEach(b=>b.onclick=help);$('#aiClose').onclick=()=>modal.close();
 function askAI(code,txt){
- const math=code==='math';let problemText,ans,ref,names=[];
+ const math=code==='math',answerPic=math?null:photoAnswer.photo(code);let problemText,ans,ref,names=[];
  if(math){
   const o=defs[type.value];problemText=ptext.value.trim()|| (images.problem?'见第一张题图。':'');
   const known=values('known');if(o&&known.some(Boolean))problemText+='\n'+o.name+'　'+(ok.checked?'已确认':'待复核')+'条件\n'+known.map((s,i)=>o.labels[i]+' = '+(s||'未填')).join('\n');
   ans=work.value.trim();if(o&&values('answers').some(Boolean))ans+='\n'+values('answers').map((s,i)=>o.solve(o.vals)[i].title+' = '+(s||'未填')).join('\n');
   if(images.problem)names.push('题图');if(images.work){names.push('解答图');ans+='\n解答见附图。'}ref='请先独立重算，再逐步对比，识别不到的条件请明确列出，不能自行补数。';
- }else{let q=bank[code];problemText=q.q;if(q.picture)names.push('题图');ans=txt;ref='参考采分项（满分 '+q.max+'）\n'+window.scoreGuide(q)+'\n参考解法\n'+q.a}
+ }else{let q=bank[code];problemText=q.q;if(q.picture)names.push('题图');ans=txt||'';if(answerPic){names.push('我的答案图');ans+='\n请先逐行识别所附的答案图，标出看不清的内容。以我核对后的文字为准，结合图中的图形、手写推导和公式批改。若只有图片，请直接按图中作答批改，不能辨认时请说明。'}ref='参考采分项（满分 '+q.max+'）\n'+window.scoreGuide(q)+'\n参考解法\n'+q.a}
  const area=math?result:code[0]==='m'&&!$('#mock').hidden?$('#mark'+code):$('#fb');
  if(math&&problemText.trim()&&!ans.trim())ans='本次未提交作答。请仅给建模依据、分步解法及分值分配建议，不给我打分。';
- if(!problemText.trim()||!ans.trim())return warn(area,'需要同时提供题目和你的作答。可以输入文字或上传图片。');
- photos=math?[images.problem,images.work].filter(Boolean):(bank[code].picture?[bank[code].picture]:[]);
+ if(!problemText.trim()||!ans.trim())return warn(area,math?'请先输入题目或选择题图。':area===$('#fb')?'请在“我的答案”里输入文字，或点“上传答案图片”选择一张作答照片。':'请先写下你的答案。');
+ photos=math?[images.problem,images.work].filter(Boolean):[bank[code].picture,answerPic].filter(Boolean);
  const pre='请按摄影测量学期末考试的答题要求批改。请给出估分、各采分点对应原句、失分原因、正确步骤、简洁卷面答案和一题变式。按所列分值逐项独立给整数分，列出分项与总分并核对加和。认可简洁、同义或顺序不同的正确表述。方法名称、优点、缺点分开评，漏一项只扣这一项，不额外要求参考答案里扩展的细节。注意优缺点归属和否定关系，重复表述只计一次。区分步骤错误与后续连带错误，条件不足时请勿猜数。';
  const individual=!math&&personal.accept(code)?'另给一版可以直接写上试卷的完整答案。以本次作答的正确原句为主，沿用我的用词、分点方式和语序。只补漏项，明确订正错误，避免照搬参考答案或引入无关材料。卷面答案后单独列出改动。':'';
  $('#aiPacket').value=[pre,individual,'题目',problemText,'我的答案',ans,ref,names.length?'附图顺序为 '+names.join('、'):''].join('\n');
@@ -1990,13 +2310,13 @@ function displayDraft(k,txt,scroll){
 function clearVersion(){
  const panel=$('#model .personal');if(panel){panel.open=false;panel.querySelector('.myInner')?.replaceChildren()}
 }
-$('#myVersion').onclick=()=>displayDraft(id,$('#myAnswer').value,true);
+$('#myVersion').onclick=()=>{if(photoAnswer.check())displayDraft(id,$('#myAnswer').value,true)};
 for(const el of all('[data-answer]'))essayOption(el.querySelector('.twoModes'),el.dataset.answer);
 
 
 function route(force=false){
  const [tab,k]=location.hash.slice(1).split('/');
- if(tab==='practice')renderQ(ids.includes(k)?k:id);
+ if(tab==='practice')renderQ(ids.includes(k)?k:id);else if(photoAnswer.has())photoAnswer.reset();
  if(tab==='errors')showLog();
  if(tab==='drill')drLoad(Object.hasOwn(dr.tags,k)?k:(page?.r.k||'bil'));
  if(tab==='calc'&&k&&Object.hasOwn(defs,k)&&!hasMath()){type.value=k;setup()}
