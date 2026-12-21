@@ -176,6 +176,35 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 #answerArea :focus-visible{outline:3px solid #d68e1c;outline-offset:2px}
 @media(max-width:760px),(pointer:coarse){#cameraAnswer{display:inline-flex;padding:9px 13px}#photoHint{font-size:.79rem}#answerArea{padding:10px}.photoTop{gap:7px}#answerView{grid-template-columns:90px minmax(0,1fr);gap:9px}#answerArea #chooseAnswer{padding:9px 11px}#answerArea .photoCommands button{padding:6px 8px}}
 @media print{#answerArea,#answerLight{display:none!important}}
+#answerArea #answerHand{color:#075e56;background:#ddf3ed;border-color:#84baaf}
+#answerArea #lineProof{margin:10px 0 6px;border:1px solid #bedbd6;border-radius:9px;overflow:hidden;background:#fff;padding:0}
+#answerArea #lineProof>summary{background:#e8f5f1;color:#075e56;cursor:pointer;padding:10px 12px;font-weight:700;font-size:.92rem}
+#answerArea .proofHead{padding:7px 12px 9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-size:.8rem}
+#answerArea .proofHead label{margin:0;display:flex;align-items:center;gap:5px;min-height:22px}
+#proofFilter{height:16px;width:16px;accent-color:#07655c;margin:0}
+#proofRows{max-height:min(480px,54vh);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#answerArea .proofItem{border-top:1px solid #d7e7e5;padding:10px 12px 12px;min-width:0;background:white}
+#answerArea .proofItem.uncertain{box-shadow:inset 3px 0 #d68e1c}
+#answerArea .proofLine{display:flex;align-items:center;gap:8px;color:#23445a;font-size:.83rem}
+#answerArea .proofFlag{color:#904513;background:#fff3dc;padding:2px 7px;border-radius:5px;font-size:.76rem}
+#answerArea .proofLarge{padding:2px 8px;min-height:25px;margin-left:auto;font-size:.8rem}
+#answerArea .proofStrip{border-radius:4px;overflow:auto;margin:6px 0 1px;background:#f3f6f6}
+#answerArea .proofStrip canvas{display:block;height:auto;width:auto;max-height:88px;min-height:39px;max-width:100%;object-fit:contain;object-position:left center}
+#answerArea .proofText{display:block;padding:7px 9px;min-height:3.25rem;line-height:1.65;max-height:12rem;width:100%;font-size:1rem;margin:6px 0 0;field-sizing:content;color:#183347;resize:vertical;background:#fff}
+#answerArea .proofChanges{margin:5px 0;color:#96501c;font-size:.82rem;overflow-wrap:anywhere}
+#answerArea .proofChoices{border:0;margin:4px 0 0;padding:0;box-shadow:none;background:none}
+#answerArea .proofChoices summary{color:#08655b;cursor:pointer;font-size:.83rem;padding:3px 0;font-weight:600}
+#answerArea .proofChoices button{display:block;font-weight:400;white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%;font-size:.88rem;margin:4px 0;padding:6px 9px}
+#answerArea .proofChoices button span{color:#09645f;font-size:.79rem;margin-right:10px;font-weight:700}
+#answerArea #lineProof>.photoCommands{margin:0;padding:9px 12px;border-top:1px solid #dae8e5}
+@media(max-width:600px){#answerArea .proofStrip canvas{max-width:none;min-height:50px;height:54px}#answerArea .proofText{min-height:4.2rem}#answerArea #lineProof>summary{font-size:.86rem}}
+#answerArea .proofHelper{margin:6px 0;padding:5px 8px;background:#f2f7f7;border-radius:6px;font-size:.78rem;color:#315465}
+#answerArea .proofHelper>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:1.6;margin:4px 0}
+#answerArea .proofHelper span{margin-right:4px}
+#answerArea .proofHelper button{padding:2px 7px;min-width:30px;min-height:30px;font-size:.94rem;line-height:1.5}
+#answerArea .proofLetters button{background:#e2f3ee;border-color:#85bcb2;color:#075e56}
+#answerArea .proofHelper button:hover{border-color:#097369;background:#cfece5}
+#answerArea .proofSymbols{padding-top:4px;border-top:1px solid #d8e7e5}
 </style></head><body><header><div class="wrap mast"><div class="brand"><div class="kicker"><span class="mark" aria-hidden="true">◎</span> 期末复习　/　武汉大学　 ·　2026.12.18 — 12.27</div><h1>摄影测量学<span>图解与批改</span></h1><p>12 月 27 日考试　 ·　29 道指定原题　 ·　实习周 19:30 开始</p></div>
 <div class="progress"><div class="numbers"><div><strong id="dn">0</strong> / 9 <small>完成天数</small></div><div><strong id="qn">0</strong> / 29 <small>原题已会</small></div><div><strong id="tn">0</strong> / 22 <small>名词已会</small></div></div><progress id="prog" max="100" value="0"></progress><div class="status"><span id="done">已完成 0 个时段</span><span id="saving" aria-live="polite">本机保存</span></div></div></div></header><nav><div class="wrap" role="navigation" aria-label="复习板块"><a data-view="plan" href="#plan">日程</a><a data-view="fill" href="#fill">① 填空</a><a data-view="terms" href="#terms">② 名词解释</a><a data-view="short" href="#short">③ 简答</a><a data-view="methods" href="#methods">④ 计算综合</a><a data-view="questions" href="#questions">29 道原题</a><a data-view="routes" href="#routes">航线与矩阵</a><a data-view="derive" href="#derive">公式推导</a><a data-view="practice" href="#practice">作答批改</a><a data-view="drill" href="#drill">随机计算</a><a data-view="calc" href="#calc">上传计算题</a><a data-view="mock" href="#mock">模拟卷</a><a data-view="errors" href="#errors">错题</a><a data-view="sources" href="#sources">资料</a></div></nav><main class="wrap"><section id="practice" class="panel" hidden>
 <div class="intro flexhead"><div><h2>输入答案批改</h2><p>可以打字、上传答案照片或粘贴截图。先核对识别文字，再提交批改，生成按你写法整理的卷面答案。</p></div><button class="helpBtn">了解批改方式</button></div>
@@ -191,17 +220,26 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
   <input id="answerCamera" type="file" accept="image/*" capture="environment" hidden aria-label="拍摄本题答案">
   <span id="photoHint">也可以粘贴截图或将图片拖到这里</span>
  </div>
- <p id="photoGuide">选图后在本机识别，首次需下载约 21 MB。请核对手写字、公式和上下标后再提交。</p>
+ <p id="photoGuide">在本机自动识别，首次加载约 25 MB。手写照片可点“手写增强”复读，请核对公式和上下标。</p>
  <div id="answerView" hidden>
   <button type="button" id="answerZoom" aria-label="放大查看答案图片"><img id="answerImg" alt="当前题目的答案预览"><span>放大查看</span></button>
   <div class="photoTools">
    <strong id="answerName"></strong>
-   <div class="photoCommands"><button id="answerOCR" type="button">重新识别</button><button id="answerTurn" type="button">旋转 90°</button><button id="answerRemove" type="button">移除图片</button></div>
+   <div class="photoCommands"><button id="answerHand" type="button">手写增强</button><button id="answerOCR" type="button">快速识别</button><button id="answerTurn" type="button">旋转 90°</button><button id="answerRemove" type="button">移除图片</button></div>
    <small>换题或刷新会清除图片，已填入的文字随草稿保存。</small>
   </div>
  </div>
  <div id="photoProgress" hidden><progress id="photoBar" max="100" aria-label="图片识别进度"></progress></div>
  <p id="answerMsg" role="status" aria-live="polite"></p>
+ <details id="lineProof" hidden>
+  <summary id="proofTitle">逐行对照原图</summary>
+  <div class="proofHead">
+   <label><input id="proofFilter" type="checkbox"> 只看建议核对的片段</label>
+   <span id="proofState" role="status"></span>
+  </div>
+  <div id="proofRows"></div>
+  <div class="photoCommands"><button id="useProof" class="primary" type="button">填入校对稿</button><button id="proofRevert" type="button">恢复识别稿</button></div>
+ </details>
  <div id="answerPending" hidden>
   <label for="answerRead">图片识别结果 · 可修改</label>
   <textarea id="answerRead" rows="4" spellcheck="false"></textarea>
@@ -255,7 +293,7 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 <dialog id="aiBox"><div class="flexhead"><h2 id="aiHead">批改方式</h2><button id="aiClose">关闭 ×</button></div><p class="mode helperState">本地模式</p>
 <div id="aiContext" hidden><label class="lbl" for="aiPacket">本题复核材料</label><textarea id="aiPacket" readonly rows="7"></textarea><p id="attachCount"></p><div class="bar"><button id="copyA">复制到 ChatGPT 复核</button><button id="wordA" class="ai">导出图文复核单（Word）</button><button id="sendA" class="primary">确认发送给 OpenAI 批改</button></div><small id="aiTip"></small><div id="aiResult" role="status"></div></div>
 <h3>本地批改 · 不需要密钥</h3><p>文本题按子项累计整数分。比较题中，方法名、优点和局限可以分别得分，重复表述不重复加分。青绿色标明已得分的内容，橙色标明还可以补的内容。分值用于练习，由本页设定。计算题按数值栏逐步重算。对数学等价式、长句和伪代码，建议结合参考答案复查。</p>
-<h3>图片作答 · 本机识别</h3><p>在“作答批改”里点“上传答案图片”，也可以粘贴截图、拖入照片。建议每次只截一题的答案，保持画面清晰、方向端正。识别文字可修改，有草稿时可选追加或替换。普通批改只看答案框里的文字。图形、手写推导和上下标请手动核对，必要时附图复核。</p><p>网页首次用到识别时会下载约 21 MB 模型。图片留在当前页内存，切换题目或刷新会清除图片。完整离线版已内置模型。“启动拍题批改.cmd”还可以开启 Windows 识图。<a id="ocrNotices" target="_blank" rel="noopener" href="assets/ocr/10a5ea482a90/NOTICE.txt">识别组件与许可</a></p>
+<h3>图片作答 · 本机识别</h3><p>在“作答批改”里点“上传答案图片”，也可以粘贴截图、拖入照片。建议每次只截一题的答案，保持画面清晰、方向端正。自动识别会对疑难笔迹尝试多种读法。可点“手写增强”复读，或用“快速识别”直读清晰截图。打开“逐行对照原图”，查看标出的术语改动，点在错字后方查看单字候选，也可以直接改字或选中后插入公式符号，然后点“填入校对稿”。有草稿时可选追加或替换。普通批改只看答案框里的文字。图形、手写推导和上下标请手动核对，必要时附图复核。</p><p>网页首次用到识别时会下载约 25 MB 模型。图片留在当前页内存，切换题目或刷新会清除图片。完整离线版已内置模型。“启动拍题批改.cmd”还可以开启 Windows 识图。<a id="ocrNotices" target="_blank" rel="noopener" href="assets/ocr/fac83d27372d/NOTICE.txt">识别组件与许可</a></p>
 <h3>AI 复核 · 两种选择</h3><p>在本次对话复核可复制文字并另外附图，或用“导出图文复核单”把图文打包到一个 Word 文件再发回来。也可在电脑上自行设置 OPENAI_API_KEY 环境变量并重新启动拍题工具，选择需要复核的题，确认发送。可用 OPENAI_MODEL 指定支持图片的模型。</p>
 <p>仅确认后会把当前题干、作答、对应要点及所选图片送往 OpenAI API，可能产生独立费用。密钥不会写入网页。请先遮去个人信息。</p></dialog>
 <section class="panel" id="plan"><div class="actions"><a class="goText" href="#practice"><b>✎　输入答案批改</b><span>逐项核分，生成我的卷面版</span></a><a class="goMath" href="#drill"><b>↻　随机计算练习</b><span>先看例题，再换数自己算</span></a><a class="goErr" href="#errors"><b>↻　错题复练</b><span id="errCount">浏览作答记录</span></a></div><div class="paperRow"><a href="#fill"><small>01</small>填空</a><a href="#terms"><small>02</small>名词解释</a><a href="#short"><small>03</small>简答</a><a href="#methods"><small>04</small>计算与综合</a></div><div class="uiSub"><a href="#questions">29 道指定原题</a><a href="#questions/s23">直达 p264</a><a href="#routes">航线涂块</a><a href="#derive">12 类公式推导</a><a href="#mock">90 分钟模拟卷</a></div><div class="week"><a class="date" data-day="18" href="#plan/18"><small>周五</small><b>12.18</b><span id="date18">0 / 3</span></a><a class="date" data-day="19" href="#plan/19"><small>周六</small><b>12.19</b><span id="date19">0 / 5</span></a><a class="date" data-day="20" href="#plan/20"><small>周日</small><b>12.20</b><span id="date20">0 / 5</span></a><a class="date" data-day="21" href="#plan/21"><small>周一</small><b>12.21</b><span id="date21">0 / 3</span></a><a class="date" data-day="22" href="#plan/22"><small>周二</small><b>12.22</b><span id="date22">0 / 3</span></a><a class="date" data-day="23" href="#plan/23"><small>周三</small><b>12.23</b><span id="date23">0 / 3</span></a><a class="date" data-day="24" href="#plan/24"><small>周四</small><b>12.24</b><span id="date24">0 / 3</span></a><a class="date" data-day="25" href="#plan/25"><small>周五</small><b>12.25</b><span id="date25">0 / 3</span></a><a class="date" data-day="26" href="#plan/26"><small>周六</small><b>12.26</b><span id="date26">0 / 3</span></a><a data-day="27" class="date" href="#plan/27"><small>周日</small><b>12.27</b><span>考试</span></a></div><article class="day" data-date="18"><div class="dayhead"><div><div class="overline">12 月 18 日　周五　 /　 净学习 1 小时 30 分</div><h2>先拿下第 5 章四题</h2><p>重采样、双线性内插、角点、Hough 参数空间</p></div><a class="next" href="#plan/19">下一天 →</a></div>
@@ -1431,7 +1469,7 @@ function loadMath(v,retry){clearMath();type.value=v.type;ptext.value=v.problem;w
 $('#checkMath').onclick=()=>gradeMath(false);$('#showSteps').onclick=()=>gradeMath(true);
 /* Answer photos: lazy browser OCR. Only numbered weight files are fetched. */
 const photoText=(()=>{
- const pack={"hash": "10a5ea482a903ec279968d87ec317897f1f7e88126fa1cf71cec542681cda9f0", "root": "assets/ocr/10a5ea482a90/", "size": 21559681, "chunks": 14, "unpacked": 33090770};
+ const pack={"hash": "fac83d27372dcf3996b1f256e3029583ddeabca8932dd7c1037411d2dd6ea8f9", "root": "assets/ocr/fac83d27372d/", "size": 25999218, "chunks": 17, "unpacked": 37694007};
  function visionThread(){
   let engine;
   const use=(bytes,type='text/javascript')=>URL.createObjectURL(new Blob([bytes],{type}));
@@ -1453,6 +1491,233 @@ const photoText=(()=>{
     engine=await self.PhotogrammetryOCR.create({models:{detection:det,recognition:rec},dictionary:new TextDecoder().decode(dictionary),numThreads:1,runtime:'wasm',wasmPaths:{mjs:moduleFile,wasm:wasmFile}});
    }finally{URL.revokeObjectURL(lib);URL.revokeObjectURL(moduleFile);URL.revokeObjectURL(wasmFile)}
   }
+  const scaleBox=(box,s)=>box.map((pt,i)=>pt.map((v,j)=>v+(box[3-i][j]-v)*(1-s)*.5));
+  const clip=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  function pageInk(input){
+   const {data:a,width:W,height:H}=input;
+   const ink=new ImageData(W,H),px=ink.data,bin=Math.max(20,Math.round(W/30)),bands=Math.ceil(W/bin);
+   const reds=new Uint16Array(bands*H),bins=new Uint16Array(bands);
+   const red=(r,g,b)=>r>80&&r>g+15&&r>b+15;
+   for(let k=0,y=0;y<H;y++)for(let x=0;x<W;x++,k+=4)
+    if(red(a[k],a[k+1],a[k+2]))reds[Math.floor(x/bin)*H+y]++;
+   const mask=new Uint8Array(reds.length);
+   for(let i=0;i<bands;i++)for(let y=2;y<H-2;y++){
+    let j=i*H+y;
+    if(reds[j]+reds[j-1]+reds[j+1]>bin*.56){
+     if(!mask[j-1])bins[i]++;
+     mask.fill(1,j-2,j+3)
+    }
+   }
+   const ruled=bins.filter(n=>n>=3).length>=bands*.36;
+   for(let k=0,y=0;y<H;y++)for(let x=0;x<W;x++,k+=4){
+    const r=a[k],g=a[k+1],b=a[k+2],line=ruled&&mask[Math.floor(x/bin)*H+y]&&red(r,g,b);
+    const level=ruled ? .72*r+.18*g+.10*b:.3*r+.58*g+.12*b;
+    px[k]=px[k+1]=px[k+2]=line?250:clip((level-16)*1.39,0,255);px[k+3]=255
+   }
+   const canvas=new OffscreenCanvas(W,H);
+   canvas.getContext('2d').putImageData(ink,0,0);
+   return {canvas,ruled,at:(x,y)=>x<0||x>=W||y<0||y>=H?255:px[4*((y|0)*W+(x|0))]}
+  }
+  // Segment only at gaps. Re-estimate the centre of a curved or oversized box from the local ink.
+  function fragments(row,ink,typical){
+   const [a,b,,d]=row.box,ww=row.w,hh=row.h,H=Math.min(typical*1.1,hh);
+   const y0=(a[1]+d[1])/2,x0=(a[0]+d[0])/2;
+   if(ww<6*H||Math.abs(b[1]-a[1])>ww*.15)return [];
+   const len=Math.round(ww),slope=(b[1]-a[1])/ww;
+   const top=x=>y0+slope*x;
+   const height=Math.ceil(Math.min(hh*1.05,1.44*H)/2);
+   const cols=new Uint16Array(len);
+   for(let x=0;x<len;x++)for(let i=-height;i<=height;i++)
+    if(ink.at(x0+x,top(x)+i)<131)cols[x]++;
+   const gaps=[];
+   for(let x=0;x<len;x++){
+    if(cols[x]>1)continue;
+    const l=x;while(x<len&&cols[x]<=1)x++;
+    const center=Math.round((l+x)/2);
+    if(l>H*1.3&&x<len-1.3*H&&x-l>=H*.035)gaps.push({center,size:x-l})
+   }
+   const cuts=[0];
+   function split(l,r){
+    if(r-l<H*8.2)return;
+    const min=H*(r-l>H*13?2.4:2);
+    let best=0,at=0;
+    for(const g of gaps)if(g.center>l+min&&g.center<r-min){
+     const score=Math.min(g.size/H,.8)-.16*Math.abs(2*g.center-l-r)/(r-l);
+     if(score>best){best=score;at=g.center}
+    }
+    if(!at||best<.025)return;
+    split(l,at);cuts.push(at);split(at,r)
+   }
+   split(0,len);cuts.push(len);
+   if(cuts.length===2&&hh<typical*1.35)return [];
+   const result=[];
+   for(let i=1;i<cuts.length;i++){
+    const l=cuts[i-1],r=cuts[i];
+    let left=l,right=r-1;
+    while(left<right&&cols[left]<2)left++;
+    while(right>left&&cols[right]<2)right--;
+    if(right-left<H*.3)return [];
+    const bins=new Uint16Array(2*height+1);
+    let count=0;
+    for(let x=left;x<=right;x++)for(let t=-height;t<=height;t++)if(ink.at(x0+x,top(x)+t)<130){bins[t+height]++;count++}
+    if(!count)return [];
+    const quantile=p=>{let mass=0;for(let i=0;i<bins.length;i++)if((mass+=bins[i])>=p*count)return i-height;return height};
+    const mid=quantile(.5),range=clip((quantile(.975)-quantile(.025))*1.35,.7*H,1.17*H);
+    const y=clip((quantile(.99)+quantile(.01))/2,mid-.12*H,mid+.12*H);
+    const start=Math.max(l,left-.11*H),end=Math.min(r,right+.11*H);
+    const pt=(x,z)=>[x0+x,top(x)+y+z*range/2];
+    result.push([pt(start,-1),pt(end,-1),pt(end,1),pt(start,1)])
+   }
+   return result
+  }
+   async function read(src,box,scale=1,stretch=1){
+  const {session:rec,dict}=engine.rec;
+  const [a,b,c,d]=scaleBox(box,scale);
+  const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const height=48,ww=dist(a,b),hh=dist(a,d);
+  const width=Math.max(16,Math.min(2600,Math.round(ww/hh*height*stretch))),count=Math.ceil(width/8)*8;
+  const off=new OffscreenCanvas(width,height),cx=off.getContext('2d');
+  const vx=(b[0]-a[0])/width,vy=(b[1]-a[1])/width,ux=(d[0]-a[0])/height,uy=(d[1]-a[1])/height,D=vx*uy-vy*ux;
+  cx.fillStyle="white";cx.fillRect(0,0,width,height);cx.setTransform(uy/D,-vy/D,-ux/D,vx/D,(a[1]*ux-a[0]*uy)/D,(a[0]*vy-a[1]*vx)/D);cx.drawImage(src,0,0);
+  const pixels=cx.getImageData(0,0,width,height).data,size=count*height,buf=new Float32Array(3*size);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const j=y*count+x,t=4*(y*width+x);buf[j]=pixels[t+2]/127.5-1;buf[j+size]=pixels[t+1]/127.5-1;buf[j+2*size]=pixels[t]/127.5-1}
+  const tensor=new self.ort.Tensor('float32',buf,[1,3,height,count]);const outputs=await rec.run({[rec.inputNames[0]]:tensor});const out=outputs[rec.outputNames[0]];
+  const T=out.dims[1],C=out.dims[2],l=out.data;
+  const opt=[];let text='',sum=0,n=0,prev=-1;
+  for(let j=0;j<T;j++){let best=0;for(let i=1;i<C;i++)if(l[j*C+i]>l[j*C+best])best=i;
+    if(best&&best!==prev){const prob=l[j*C+best],alt=[];
+      if(prob<.996)for(let i=1;i<C;i++)if(i!==best&&l[j*C+i]>.001)alt.push(i);
+      const sim=alt.sort((x,y)=>l[j*C+y]-l[j*C+x]).slice(0,8).map(x=>dict[x-1]).join('');
+      const glyph=dict[best-1]||'';for(let u=0;u<glyph.length;u++)opt.push({prob,sim});
+      text+=glyph;n++;sum+=l[j*C+best]}prev=best}
+  out.dispose();tensor.dispose();return {text,opt,confidence:sum/Math.max(1,n)}
+ }
+
+  async function transcribe(input,canvas,pad,w,h,mode){
+   const opts={maxSideLen:Math.min(1280,Math.max(w,h)+2*pad),detThreshold:.26,detBoxThreshold:.5,unclipRatio:1.55,minBoxSize:3};
+   const blocks=await engine.det.detect(input,opts);
+   if(blocks.length>160)throw Error('too-many-lines');
+   const rows=blocks.map(({box})=>({box,x:box[0][0],y:box.reduce((s,p)=>s+p[1]/4,0),h:dist(box[0],box[3]),w:dist(box[0],box[1])})).filter(r=>r.h>2&&r.w>2);
+   rows.sort((a,b)=>a.y-b.y);
+   const median=rows.map(r=>r.h).sort((a,b)=>a-b)[rows.length>>1]||1;
+   const ink=pageInk(input);
+   const lines=[];
+   for(const [idx,row] of rows.entries()){
+    const {box}=row;
+    if(ink.ruled&&(row.x<pad+.04*w||row.x+row.w>pad+.96*w)&&row.w<w*.07&&row.h<median*.78){
+     let dark=0;
+     for(let x=0;x<10;x++)for(let y=0;y<10;y++)dark+=ink.at(row.x+row.w*(x+.5)/10,row.y+row.h*((y+.5)/10-.5))<110;
+     if(dark>48)continue
+    }
+    const tick=hand=>postMessage({stage:'lines',done:idx,count:rows.length,hand});
+    tick(false);
+    const pass=[await read(canvas,box)];
+    const extra=mode==='hand'||(mode!=='fast'&&(ink.ruled||pass[0].confidence<.90||pass[0].confidence<.955&&row.w>12*row.h));
+    if(extra){
+     tick(true);
+     const parts=fragments(row,ink,median);
+     const readParts=async (src,s,z)=>{
+      const opt=[];let text='',sum=0,N=0;
+      for(const part of parts){
+       const piece=await read(src,part,s,z);
+       text+=piece.text;opt.push(...piece.opt);
+       N+=piece.text.length;sum+=piece.confidence*piece.text.length
+      }
+      return {text,opt,confidence:sum/Math.max(1,N)}
+     };
+     if(parts.length)pass.push(await readParts(ink.canvas,1,1.05));
+     pass.push(await read(ink.canvas,box,.94,1.18));
+     if(parts.length&&(mode==='hand'||row.h>1.4*median))pass.push(await readParts(canvas,1.04,.93));
+     if(mode==='hand'||!parts.length&&pass[0].confidence<.85||ink.ruled&&pass[0].confidence<.94)pass.push(await read(canvas,box,1.08,.87))
+    }
+    const candidates=pass.filter(p=>p.text.trim()&&p.confidence>=.31);
+    if(!candidates.length)continue;
+    const result=choose(candidates,extra);
+    const xs=box.map(p=>p[0]-pad),ys=box.map(p=>p[1]-pad);
+    const area=[clip((Math.min(...xs)-row.h*.14)/w,0,1),clip((Math.min(...ys)-row.h*.1)/h,0,1),clip((Math.max(...xs)+row.h*.14)/w,0,1),clip((Math.max(...ys)+row.h*.1)/h,0,1)];
+    lines.push({...result,area,extra,x:row.x,y:row.y,h:row.h})
+   }
+   // Respect left-to-right order for words and formula fragments on the same baseline.
+   for(let i=0;i<lines.length;){
+    let j=i+1;
+    while(j<lines.length&&lines[j].y-lines[i].y<.42*Math.min(lines[i].h,lines[j].h))j++;
+    lines.splice(i,j-i,...lines.slice(i,j).sort((a,b)=>a.x-b.x));i=j
+   }
+   return {stage:'result',lines,text:lines.map(l=>l.text).join('\n'),weak:lines.filter(l=>l.weak).length,enhanced:lines.some(l=>l.extra)}
+  }
+
+  // Rerank optical alternatives only. The worker never receives the question, reference answer or grading rules.
+  const glossary=('高斯滤波 中值滤波 低通滤波 平滑滤波 梯度值 梯度方向 兴趣值 极值点 待选点 特征点 角点 响应值 极大值 极小值 局部极大 圆形模板 矩形模板 二维遍历 整幅图像 协方差矩阵 旋转矩阵 设计矩阵 法方程 误差方程 共线条件 共面条件 参数空间 摄影测量 数字影像 像素数 灰度值 灰度差 亮度值 像元值 重采样 双线性 最近邻 双三次 内插法 相关系数 像主点 像底点 地面点 同名点 控制点 连接点 像坐标 空间坐标 坐标系 像平面 投影中心 平行投影 中心投影 正射投影 内方位 外方位 相对定向 绝对定向 前方交会 后方交会 光束法 航向重叠 旁向重叠 空中三角测量 航摄仪 摄影基线 比例尺 分辨率 等高线 高程模型 三角网 哈里斯 立体像对 核线影像 透视变换 仿射变换 最小二乘法 特征提取 影像匹配 高斯金字塔 视差 直方图 确定 窗口 合适 计算 相同 保留 选取 模板 图像 图形 矩阵 灰度 亮度 强度 梯度 像素 像元 特征 方向 邻域 核线 角点 坐标 投影 高程 航线 平差 内插 定向 匹配').split(' ').sort((a,b)=>b.length-a.length);
+  const lookalikes={度:'反交夜及渡皮废读虔',定:'忘交足走',合:'含多舍',亮:'统流充壳',圆:'回国固',像:'象缘俗',窗:'盲宜',点:'立之',素:'李季索',阵:'陈车降',值:'直植',梯:'悌惊伟',板:'极版',算:'真身',幅:'帕福副',灰:'庆厌',向:'句同',角:'用解',滤:'旅说误谎诺诞'};
+  function prefer(p){
+   const raw=p.text,letters=raw.split(''),a=p.opt||[],changes=[];
+   const replace=(k,to)=>{
+    const from=letters.slice(k,k+to.length).join('');
+    if(from===to)return;
+    changes.push(from+' → '+to);letters.splice(k,to.length,...to)
+   };
+   for(const m of raw.matchAll(/[A-Za-zöÖ]{4,}/g)){
+    for(const word of ['Harris','SUSAN','Forstner','Roberts','Moravec','Sobel','Hough','Prewitt','Laplacian','Canny','Gauss','Gaussian','Delaunay','Kriging']){
+     const z=m[0].toLowerCase(),t=word.toLowerCase();
+     if(z.length!==t.length||z===t)continue;
+     const dif=[...z].map((c,i)=>c!==t[i]?i:-1).filter(i=>i>=0);
+     if(dif.length!==1)continue;
+     const i=dif[0],q=a[i+m.index];
+     if(q&&q.sim.toLowerCase().includes(t[i])&&(q.prob<.96||/^(?:hn|vu|uv|il|li|lr|pr|rn)$/.test(z[i]+t[i]))){replace(m.index,word);break}
+    }
+   }
+   // Preserve all numerals, variable names, negations and words that are already valid.
+   for(let i=0;i<letters.length;i++){
+    if(!/[\u3400-\u9fff]/.test(letters[i]))continue;
+    let selected='',best=0;
+    for(const word of glossary){
+     const n=word.length;
+     if(i+n>raw.length)continue;
+     const part=raw.slice(i,i+n);
+     if(part===word){selected=word;break}
+     let diff=-1;
+     for(let j=0;j<n;j++)if(word[j]!==part[j]){if(diff>=0){diff=-2;break}diff=j}
+     if(diff<0||n<3&&diff===0&&!lookalikes[word[0]]?.includes(part[0]))continue;
+     const k=i+diff,x=part[diff],y=word[diff],q=a[k];
+     if(!q||!q.sim.includes(y)||!/[一-龥]/.test(x)||/[不非无未是否有没错对大小高低正负左右上下前后内外增减零一二三四五六七八九十]/.test(x))continue;
+     const near=lookalikes[y]?.includes(x);
+     if(n<3&&!near||q.prob>(near ? .965:.72)||glossary.includes(part))continue;
+     const score=n+(near ? .7:0)-q.prob;
+     if(score>best){best=score;selected=word}
+    }
+    if(selected){replace(i,selected);i+=selected.length-1}
+   }
+   const text=letters.join('').trim().replace(/[ \t]+/g,' ');
+   const glyphs={};
+   const offset=raw.length-raw.trimStart().length;
+   if(raw.trim().length===text.length)for(let i=0;i<text.length;i++){
+    const row=a[i+offset];
+    if(row&&row.prob<.96&&row.sim){
+     const list=Array.from(new Set([raw[i+offset],...row.sim])).filter(c=>c!==text[i]&&c.trim()).slice(0,5);
+     if(list.length)glyphs[i]=list
+    }
+   }
+   return {raw:raw.trim(),text,changes,glyphs,confidence:p.confidence}
+  }
+  function choose(pass,extra){
+   const key=s=>s.replace(/[\s:：，、,]/g,'').toLowerCase();
+   const high=Math.max(...pass.map(p=>p.text.length));
+   const options=pass.map(p=>extra?prefer(p):{text:p.text.trim(),raw:p.text.trim(),confidence:p.confidence,changes:[]});
+   for(const p of options){
+    const terms=glossary.filter(t=>p.text.includes(t)).length;
+    const hits=options.filter(z=>key(z.text)===key(p.text)).length;
+    const name=/^(Harris|SUSAN|Förstner|Forstner|Roberts|Sobel|Hough|Moravec|Canny)(?=[\s:：①（(]|$)/i.test(p.text);
+    const score=p.confidence+(name ? .09:0)+.033*Math.min(8,terms)+.014*Math.min(3,hits)-.007*p.changes.length;
+    p.score=score-.29*Math.max(0,.94-p.text.length/Math.max(high,1))-.06*(/[:：]{2}/.test(p.text))+.035*(/^[①-⑳]/.test(p.text))
+   }
+   options.sort((a,b)=>b.score-a.score);
+   const {text,changes,raw,confidence}=options[0];
+   const alternatives=Array.from(new Set([raw,...options.map(z=>z.raw)])).filter(t=>t!==text);
+   const weak=confidence<.87||changes.length>0||extra&&(options.some(p=>key(p.text)!==key(text)&&p.confidence>.65)||/[a-zA-Z0-9α-ω][\d.~+*/=·×-]|[=±∑∫]/.test(text));
+   return {text,changes,alternatives,weak,glyphs:options[0].glyphs||{}}
+  }
+
   self.onmessage=async ({data})=>{
    try{
     if(data.pack){await init(data.pack,data.info);postMessage({stage:'ready'});return}
@@ -1462,10 +1727,7 @@ const photoText=(()=>{
     ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(bm,pad,pad,w,h);bm.close();
     const input=ctx.getImageData(0,0,canvas.width,canvas.height);
-    const recognized=await engine.recognize(input,{maxSideLen:Math.min(1280,Math.max(w,h)+2*pad),detThreshold:.26,detBoxThreshold:.5,unclipRatio:1.55});
-    const lines=recognized.lines.filter(l=>l.text.trim()&&l.confidence>=.34);
-    const weak=lines.filter(l=>l.confidence<.8).length;
-    postMessage({stage:'result',text:lines.map(l=>l.text.trim()).join('\n'),weak});
+    postMessage(await transcribe(input,canvas,pad,w,h,data.mode));
    }catch(err){postMessage({stage:'failure',reason:String(err.message||err).slice(0,180)})}
   }
  }
@@ -1473,7 +1735,7 @@ const photoText=(()=>{
  function close(){
   clearTimeout(idle);if(instance)instance.terminate();instance=null
  }
- async function weights(report){
+ async function weights(report,current){
   const embedded=document.getElementById('answerModel');
   const bytes=new Uint8Array(pack.size);
   if(embedded){
@@ -1487,11 +1749,12 @@ const photoText=(()=>{
   }
   let next=0,done=0;
   const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),150000);
-  const update=()=>report('正在加载识别模型（首次约 21 MB）　'+Math.round(done/pack.size*100)+'%');
+  const update=()=>report('正在加载识别模型（首次约 25 MB）　'+Math.round(done/pack.size*100)+'%');
   update();
   try{
    async function readPart(){
     while(next<pack.chunks){
+     if(!current())throw Error('cancelled');
      const index=next++,pos=index*1572864,size=Math.min(pack.size-pos,1572864);
      for(let n=0;n<=1;n++){
       try{
@@ -1508,45 +1771,48 @@ const photoText=(()=>{
    return bytes.buffer
   }finally{clearTimeout(stop);ctrl.abort()}
  }
- function step(worker,msg,transfer,report){
+ function step(worker,msg,transfer,report,current){
   return new Promise((resolve,reject)=>{
-   const end=setTimeout(()=>reject(Error('timeout')),100000);
+   let end;
+   const timer=()=>{clearTimeout(end);end=setTimeout(()=>reject(Error('timeout')),100000)};
+   timer();
    const finish=(data,err)=>{clearTimeout(end);worker.onmessage=worker.onerror=null;err?reject(err):resolve(data)};
    worker.onerror=e=>{e.preventDefault();finish(null,Error('worker'))};
    worker.onmessage=({data})=>{
-    if(data.stage==='lines'){report('正在识别第 '+(data.done+1)+' / '+data.count+' 个文字区域…');return}
+    if(data.stage==='lines'){if(!current())return finish(null,Error('cancelled'));timer();report((data.hand?'正在增强手写识别，第 ':'正在识别第 ')+(data.done+1)+' / '+data.count+' 个文字区域…');return}
     if(data.stage==='failure')finish(null,Error(data.reason));else finish(data)
    };
    worker.postMessage(msg,transfer)
   })
  }
- async function scan(blob,report,current){
+ async function scan(blob,report,current,mode){
   if(!current())return;
   clearTimeout(idle);
   try{
    if(!instance){
     if(!self.Worker||!self.WebAssembly||!self.OffscreenCanvas||!self.DecompressionStream||!self.crypto?.subtle)throw Error('unsupported');
-    const model=await weights(report);
+    const model=await weights(report,current);
     if(!current())return;
     report('正在启动本机识别…');
     const url=URL.createObjectURL(new Blob(['('+visionThread.toString()+')()'],{type:'text/javascript'}));
     try{instance=new Worker(url)}finally{URL.revokeObjectURL(url)}
-    await step(instance,{pack:model,info:pack},[model],report)
+    await step(instance,{pack:model,info:pack},[model],report,current)
    }
    if(!current())return;
    report('正在查找图片中的文字…');
-   const out=await step(instance,{image:blob},[],report);
-   return {text:out.text,weak:out.weak}
+   const out=await step(instance,{image:blob,mode},[],report,current);
+   return out
   }catch(err){
    close();
+   if(err.message==='cancelled')return;
    if(err.message==='network'||err.message==='bad-data')throw Error('识别模型未能加载。请联网后重试，或使用完整版离线 HTML。');
    if(err.message==='too-many-lines')throw Error('图片中文字过多，请只截取这一题的答案。');
    if(err.message==='timeout')throw Error('识别超时。请裁剪答案区域后重试。');
    throw Error('本机识别未能启动。请使用新版 Chrome 或 Edge 重试，也可以保留原图做 AI 复核。')
   }finally{if(instance)idle=setTimeout(close,240000)}
  }
- return (blob,report,current)=>{
-  const pending=queue.then(()=>scan(blob,report,current));
+ return (blob,report,current,mode='auto')=>{
+  const pending=queue.then(()=>scan(blob,report,current,mode));
   queue=pending.catch(()=>{});return pending
  }
 })();
@@ -1555,15 +1821,125 @@ const photoAnswer=(()=>{
  const field=$('#myAnswer'),view=$('#answerView'),image=$('#answerImg'),feedback=$('#answerMsg'),panel=$('#answerPending'),preview=$('#answerRead'),bar=$('#photoBar'),zone=$('#answerArea'),light=$('#answerLight'),practice=$('#practice');
  const max=field.maxLength;
  let serial=0,current=null,busy=false,undo=null;
+ const proof=$('#lineProof'),rows=$('#proofRows'),only=$('#proofFilter'),write=$('#useProof');
+ let edited=false,lastFilled=null;
+ function clearProof(){
+  proof.ontoggle=write.onclick=only.onchange=$('#proofRevert').onclick=null;
+  proof.open=false;proof.hidden=true;rows.replaceChildren();edited=false;only.checked=false;write.disabled=true;lastFilled=null;for(const b of panel.querySelectorAll("button"))b.disabled=false
+ }
+ function showProof(result,item){
+  if(!result?.lines?.length)return;
+  const data=result.lines,parts=[];
+  const make=(tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;return el};
+  let base=result.text;
+  const texts=()=>parts.map(t=>t.value.trim()).filter(Boolean).join('\n');
+  const update=()=>{
+   edited=texts()!==base;write.disabled=!edited&&field.value===base;
+   $('#proofState').textContent=edited?'校对稿有改动，填入后才参与批改。':'可直接改字，点下方候选可换回原读法。';
+   for(const btn of panel.querySelectorAll('button'))btn.disabled=edited
+  };
+  const filter=()=>{for(const el of rows.children)el.hidden=only.checked&&!el.classList.contains('uncertain')};
+  only.onchange=filter;only.parentElement.hidden=!result.weak||result.weak===data.length;
+  const draw=(img,el,box)=>{
+   if(current!==item||!img.naturalWidth)return;
+   const w=img.naturalWidth,h=img.naturalHeight,[a,b,c,d]=box;
+   const start=Math.floor(a*w),top=Math.floor(b*h),width=Math.max(1,Math.ceil(c*w)-start),height=Math.max(1,Math.ceil(d*h)-top);
+   el.width=width;el.height=height;
+   el.getContext('2d').drawImage(img,start,top,width,height,0,0,width,height)
+  };
+  const helper=make('div','proofHelper'),chars=make('div','proofLetters'),symbols=make('div','proofSymbols');
+  helper.append(chars,symbols);
+  let active=null,epoch=0;
+  function insert(txt,t,start=txt.selectionStart,end=txt.selectionEnd){
+   txt.setRangeText(t,start,end,'end');txt.focus({preventScroll:true});txt.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+  function keyButton(parent,glyph,label,fn){
+   const b=make('button','',glyph);b.type='button';b.setAttribute('aria-label',label);
+   b.onmousedown=e=>e.preventDefault();b.onclick=fn;parent.append(b)
+  }
+  symbols.append(make('span','','插入符号'));
+  for(const c of ['σ','Δ','Σ','ρ','λ','θ','φ','ω','κ','×','²','ₓ','ᵧ','√','±','≈','°']){
+   keyButton(symbols,c,'插入 '+c,()=>{if(active)insert(active,c)})
+  }
+  function offer(txt,l){
+   active=txt;
+   if(txt.nextSibling!==helper)txt.after(helper);
+   const selected=txt.selectionEnd-txt.selectionStart;
+   const at=selected?txt.selectionStart:Math.max(0,txt.selectionStart-1);
+   const id=++epoch;
+   const literal=txt.value[at];
+   const original=txt.value.slice(0,at+1)===l.text.slice(0,at+1)?at:
+    txt.value.slice(at)===l.text.slice(l.text.length-txt.value.length+at)?l.text.length-txt.value.length+at:-1;
+   const list=l.glyphs?.[original];
+   chars.replaceChildren();
+   if(selected<=1&&literal&&list?.length){
+    chars.append(make('span','','将“'+literal+'”换为'));
+    for(const c of list)keyButton(chars,c,'将'+literal+'换为'+c,()=>{if(active===txt&&id===epoch&&txt.value[at]===literal)insert(txt,c,at,at+1)})
+   }else chars.append(make('span','','点在错字后方查看候选，或选中文字后插入符号。'))
+  }
+  data.forEach((l,i)=>{
+   const box=make('div','proofItem'+(l.weak?' uncertain':''));
+   const head=make('div','proofLine');
+   const name='第 '+(i+1)+' 段';
+   head.append(make('b','',name));
+   if(l.weak)head.append(make('span','proofFlag',l.changes.length?'术语已校正 · 请核对':'建议核对'));
+   const crop=make('canvas',''),strip=make('div','proofStrip');
+   crop.setAttribute('aria-label',name+'原图');strip.append(crop);
+   const btn=make('button','proofLarge','放大');btn.type='button';btn.setAttribute('aria-label','放大'+name+'原图');
+   btn.onclick=()=>{light.querySelector('img').src=crop.toDataURL();light.showModal();light.scrollTop=0};
+   head.append(btn);
+   if(image.complete&&image.naturalWidth)draw(image,crop,l.area);else image.addEventListener('load',()=>draw(image,crop,l.area),{once:true});
+   const txt=make('textarea','proofText');txt.rows=1;txt.spellcheck=false;txt.setAttribute('aria-label',name+'识别文字');txt.value=l.text;
+   parts.push(txt);box.append(head,strip,txt);
+   txt.oninput=()=>{update();offer(txt,l)};
+   txt.onfocus=txt.onclick=txt.onkeyup=txt.onselect=()=>offer(txt,l);
+   txt.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!write.disabled)write.click()}});
+   if(l.changes.length)box.append(make('div','proofChanges',l.changes.join('　')));
+   if(l.alternatives.length){
+    const choices=make('details','proofChoices');
+    choices.append(make('summary','',l.changes.length?'查看原始读法和候选':'其他读法 · '+l.alternatives.length));
+    for(const [j,alt] of [l.text,...l.alternatives].entries()){
+     const pick=make('button','',alt);pick.type='button';
+     pick.prepend(make('span','',j===0?'推荐':(j===1&&l.changes.length?'原始':'候选')));
+     pick.onclick=()=>{txt.value=alt;choices.open=false;update();txt.focus()};
+     choices.append(pick)
+    }
+    box.append(choices)
+   }
+   rows.append(box)
+  });
+  set('#proofTitle','逐行对照原图 · '+data.length+' 段'+(result.weak?'，'+result.weak+' 段建议核对':''));
+  proof.hidden=false;filter();update();
+  write.onclick=()=>{
+   const text=texts();
+   if(!text)return say('校对稿为空。请补充文字后再填入。',true);
+   if(text.length>max)return say('校对稿超过 '+max+' 字，请精简后再填入。',true);
+   base=text;edited=false;for(const button of panel.querySelectorAll('button'))button.disabled=false;
+   proof.open=false;
+   if(!field.value.trim()||lastFilled===field.value||field.value===text){
+    apply(text,'校对稿已填入。');lastFilled=text;field.focus()
+   }else{
+    preview.value=text;panel.hidden=false;say('校对稿已准备好。原答案已保留，请选择追加或替换。');preview.focus()
+   }
+   $('#proofState').textContent='可继续修改，点“填入校对稿”后生效。'
+  };
+  $('#proofRevert').onclick=()=>{parts.forEach((t,i)=>t.value=data[i].text);helper.remove();base=result.text;update()};
+  proof.ontoggle=()=>{if(proof.open)update()}
+ }
+ function checkEdits(){
+  if(!edited)return true;
+  say('逐行校对还有修改未填入。请先点“填入校对稿”，或点“恢复识别稿”。',true);
+  proof.open=true;write.scrollIntoView({block:'nearest'});return false
+ }
  function say(s,alert=false){feedback.textContent=s;feedback.classList.toggle('caution',alert)}
  function progress(active){
   busy=active;$('#aiText').disabled=active&&!current;zone.setAttribute('aria-busy',String(active));$('#photoProgress').hidden=!active;
-  bar.removeAttribute('value');$('#answerOCR').disabled=active;$('#answerTurn').disabled=active&&!current;
+  bar.removeAttribute('value');$('#answerHand').disabled=active;$('#answerOCR').disabled=active;$('#answerTurn').disabled=active&&!current;
  }
  function dismiss(){preview.value='';panel.hidden=true}
  function forget(){undo=null;$('#photoUndo').hidden=true}
  function reset(message=''){
-  serial++;current=null;progress(false);dismiss();forget();
+  serial++;clearProof();current=null;progress(false);dismiss();forget();
   view.hidden=true;image.removeAttribute('src');set('#answerName','');$('#answerFile').value='';$('#answerCamera').value='';
   if(light.open)light.close();light.querySelector('img').removeAttribute('src');
   practice.classList.remove('photoDrag');say(message)
@@ -1578,7 +1954,7 @@ const photoAnswer=(()=>{
   if(!text.trim()){say('没有可填入的文字，请检查图片或重新识别。',true);return}
   dismiss();
   if(text!==was){edit(text);undo=was;$('#photoUndo').hidden=false}
-  say(desc+'核对后即可提交批改。')
+  say(desc+(desc.includes('核对')?'':'核对后即可提交批改。'))
  }
  $('#photoUndo').onclick=()=>{if(undo===null)return;const text=undo;edit(text);say('已恢复填入前的答案。图片仍可重新识别。')};
  $('#photoAppend').onclick=()=>{
@@ -1593,8 +1969,9 @@ const photoAnswer=(()=>{
  light.onclick=ev=>{if(ev.target===light)light.close()};
  light.onclose=()=>light.querySelector('img').removeAttribute('src');
  const valid=(k,code)=>serial===k&&code===id&&!practice.hidden;
- async function read(){
-  if(!current)return;
+ async function read(mode='auto'){
+  if(!current||!checkEdits())return;
+  clearProof();
   const item=current,job=++serial,code=item.code,was=field.value;
   const live=()=>valid(job,code)&&current===item;
   dismiss();progress(true);say('正在准备识别…');
@@ -1605,7 +1982,7 @@ const photoAnswer=(()=>{
   };
   try{
    let result;
-   try{result=await photoText(item.blob,status,live)}
+   try{result=await photoText(item.blob,status,live,mode)}
    catch(e){
     if(!live())return;
     if(!connected)throw e;
@@ -1615,16 +1992,17 @@ const photoAnswer=(()=>{
    if(!live())return;
    const text=result?.text?.trim();
    if(!text){say('没有识别到清晰文字。请裁剪到答案区域、转正图片后重试，或用“AI 复核”附上原图。',true);return}
-   const msg=result.weak?'有 '+result.weak+' 处文字把握较低。':'识别完成。';
+   showProof(result,item);
+   const msg=(result.enhanced?'手写增强完成。':'识别完成。')+(result.weak?'请逐行核对标记处。':'');
    if(text===field.value.trim()){say(msg+' 识别文字与当前答案一致。请核对后提交。');return}
-   if(!field.value.trim()&&field.value===was&&text.length<=max){apply(text,msg+'已填入下方答案框。');return}
+   if(!field.value.trim()&&field.value===was&&text.length<=max){apply(text,msg+'已填入下方答案框。');lastFilled=text;return}
    preview.value=text;panel.hidden=false;
    say(text.length>max?'识别结果超过 '+max+' 字。请先精简，再填入答案。':msg+' 原稿已保留，请选择怎样使用识别结果。',!!result.weak)
   }catch(e){if(live())say(e.message||'识别中断，请重试或手动输入。',true)}
   finally{if(live())progress(false)}
  }
  async function load(file,angle=0){
-  if(!file||practice.hidden)return;
+  if(!file||practice.hidden||!checkEdits())return;
   if(!/^image\/(?:png|jpeg|jpg|webp|bmp|avif|heic|heif)$/i.test(file.type)&&!(file.type===''&&/\.(png|jpe?g|webp|avif|bmp|heic|heif)$/i.test(file.name))){
    say('请选择 JPG、PNG 或 WebP 格式的答案图片。',true);return
   }
@@ -1651,7 +2029,8 @@ const photoAnswer=(()=>{
    if(live())say('这张图未能打开。请转为 JPG 或 PNG 再试。'+(current?'当前仍保留上一张图片。':''),true)
   }finally{if(bm)bm.close();if(live())progress(false)}
  }
- $('#answerOCR').onclick=read;
+ $('#answerOCR').onclick=()=>read('fast');
+ $('#answerHand').onclick=()=>read('hand');
  $('#answerTurn').onclick=()=>{if(current)load(current.file,(current.angle+1)%4)};
  for(const [button,input] of [['#chooseAnswer','#answerFile'],['#cameraAnswer','#answerCamera']]){
   $(button).onclick=()=>$(input).click();
@@ -1672,6 +2051,7 @@ const photoAnswer=(()=>{
   load(e.dataTransfer.files[0])
  });
  function check(){
+  if(!checkEdits())return false;
   if(!panel.hidden){say('请先选择追加、替换或保留原稿，再提交批改。',true);panel.scrollIntoView({block:'nearest'});return false}
   if(busy){say('图片仍在识别。完成后请先核对文字。');return false}
   if(current&&!field.value.trim()){say('答案框还没有文字。请重新识别或手动填写，也可以点“AI 复核”带图复核。',true);zone.scrollIntoView({block:'nearest'});return false}
