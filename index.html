@@ -205,12 +205,34 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 #answerArea .proofLetters button{background:#e2f3ee;border-color:#85bcb2;color:#075e56}
 #answerArea .proofHelper button:hover{border-color:#097369;background:#cfece5}
 #answerArea .proofSymbols{padding-top:4px;border-top:1px solid #d8e7e5}
+
+/* Use the same manual mastery status in the task card and its feedback. */
+.pracHeading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-bottom:6px}
+.pracHeading>div:first-child{min-width:0;flex:1 1 195px;overflow-wrap:anywhere}
+.pracHeading #pracTitle{margin-bottom:0}
+#practice .studyMark{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:8px;color:#145f59;background:#fff;border:1px solid #afceca;border-radius:8px;padding:8px 12px;min-height:40px;font-size:.89rem;font-weight:650;line-height:1.45;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color .12s,border-color .12s}
+#practice .studyMark input{display:block;width:18px;height:18px;margin:0;flex:none;accent-color:#086b60;cursor:pointer}
+#practice .studyMark:hover{border-color:#478c81;background:#f3faf8}
+#practice .studyMark:focus-within{outline:3px solid #d99122;outline-offset:2px}
+#practice .studyMark:has(:checked){background:#def4ed;color:#07584f;border-color:#78baac}
+#practice .gradeHead>.studyMark{margin-left:auto}
+#practice .gradeHead>div{min-width:0}
+#practice .gradeHead>strong{white-space:nowrap}
+@media(max-width:620px){
+ .pracHeading{gap:7px;margin-bottom:10px}
+ .pracHeading>div:first-child{flex-basis:155px}
+ #practice .studyMark{font-size:.85rem;min-height:40px;padding:7px 9px;gap:6px}
+ #practice .gradeHead:has(.studyMark){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 10px}
+ #practice .gradeHead>.studyMark{grid-area:1/2}
+ #practice .gradeHead:has(.studyMark)>div{grid-area:2/1/3/3}
+}
+@media print{#practice .studyMark{display:none}}
 </style></head><body><header><div class="wrap mast"><div class="brand"><div class="kicker"><span class="mark" aria-hidden="true">◎</span> 期末复习　/　武汉大学　 ·　2026.12.18 — 12.27</div><h1>摄影测量学<span>图解与批改</span></h1><p>12 月 27 日考试　 ·　29 道指定原题　 ·　实习周 19:30 开始</p></div>
 <div class="progress"><div class="numbers"><div><strong id="dn">0</strong> / 9 <small>完成天数</small></div><div><strong id="qn">0</strong> / 29 <small>原题已会</small></div><div><strong id="tn">0</strong> / 22 <small>名词已会</small></div></div><progress id="prog" max="100" value="0"></progress><div class="status"><span id="done">已完成 0 个时段</span><span id="saving" aria-live="polite">本机保存</span></div></div></div></header><nav><div class="wrap" role="navigation" aria-label="复习板块"><a data-view="plan" href="#plan">日程</a><a data-view="fill" href="#fill">① 填空</a><a data-view="terms" href="#terms">② 名词解释</a><a data-view="short" href="#short">③ 简答</a><a data-view="methods" href="#methods">④ 计算综合</a><a data-view="questions" href="#questions">29 道原题</a><a data-view="routes" href="#routes">航线与矩阵</a><a data-view="derive" href="#derive">公式推导</a><a data-view="practice" href="#practice">作答批改</a><a data-view="drill" href="#drill">随机计算</a><a data-view="calc" href="#calc">上传计算题</a><a data-view="mock" href="#mock">模拟卷</a><a data-view="errors" href="#errors">错题</a><a data-view="sources" href="#sources">资料</a></div></nav><main class="wrap"><section id="practice" class="panel" hidden>
 <div class="intro flexhead"><div><h2>输入答案批改</h2><p>可以打字、上传答案照片或粘贴截图。先核对识别文字，再提交批改，生成按你写法整理的卷面答案。</p></div><button class="helpBtn">了解批改方式</button></div>
 <div class="pickRow"><label>选择题组<select id="pool"></select></label><label>选择题目<select id="item"></select></label><button id="rand">随机抽题</button></div>
 <div class="cols pracCols"><div class="box">
-<div class="overline" id="pracSource"></div><h2 id="pracTitle"></h2><div id="prompt"></div>
+<div class="pracHeading"><div><div class="overline" id="pracSource"></div><h2 id="pracTitle"></h2></div><div id="pracMark"></div></div><div id="prompt"></div>
 <label class="lbl" for="myAnswer">我的答案 <small id="draftInfo">本机自动保存</small></label>
 <div id="answerArea" aria-label="图片作答">
  <div class="photoTop">
@@ -328,7 +350,15 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify({version:2,checked,notes:memo,last,clock}));persist=true}catch{persist=false}
  $('#saving').textContent=persist?'已保存到本机':'仅当前页面有效，请导出记录';
 }
+function syncPracticeMarks(){
+ for(const input of all('#practice input[data-mastery]'))input.checked=checked[input.dataset.mastery]===true;
+ for(const option of all('#item option[data-caption]')){
+  const caption=(checked[option.value]===true?'✓　':'')+option.dataset.caption;
+  if(option.text!==caption)option.text=caption
+ }
+}
 function refresh(){
+ syncPracticeMarks();
  for(const el of ticks){el.checked=!!checked[el.dataset.k];el.closest('.checkrow').classList.toggle('done',el.checked)}
  let daysDone=0,allDone=0,allSessions=0;
  for(const day of dates.slice(0,9)){
@@ -349,7 +379,12 @@ function refresh(){
   all('.group',p).forEach(g=>g.hidden=!$('.card:not([hidden])',g));$('.empty',p).hidden=!(only[k]&&n===arr.length)
  }
 }
-ticks.forEach(el=>el.addEventListener('change',()=>{checked[el.dataset.k]=el.checked;save();refresh()}));
+function setChecked(code,on){checked[code]=on;save();refresh()}
+ticks.forEach(el=>el.addEventListener('change',()=>setChecked(el.dataset.k,el.checked)));
+window.practiceChecks=Object.freeze({
+ sync:syncPracticeMarks,
+ set(code,on){if(Object.hasOwn(window.questionsData,code))setChecked(code,on===true)}
+});
 notes.forEach(t=>{t.value=memo[t.dataset.note]||'';t.addEventListener('input',()=>{memo[t.dataset.note]=t.value;save()})});
 for(const [k,arr] of [['q',qs],['t',ts]]){
  $('#'+k+'filter').onclick=()=>{only[k]=!only[k];refresh()};
@@ -402,7 +437,8 @@ $('#pick').onchange=async ev=>{
  if(v?.version!==2||!v.checked||!v.notes)throw Error('format');
  if(!confirm('用备份中的进度和错题替换当前记录？'))return;
  if(v.practice)window.restorePractice?.(v.practice);checked={};memo={};
- ticks.forEach(el=>{const k=el.dataset.k;checked[k]=v.checked[k]===true});
+ const known=new Set([...ticks.map(el=>el.dataset.k),...Object.keys(window.questionsData||{})]);
+ for(const k of known)checked[k]=v.checked[k]===true;
  notes.forEach(el=>{const k=el.dataset.note;memo[k]=typeof v.notes[k]==='string'?v.notes[k]:'';el.value=memo[k]});
  if(dates.some(n=>+n.dataset.date===v.last))last=v.last;save();refresh();navigate();tell('已载入备份。')
  }catch{tell('导入失败。请选取本版打卡页导出的 JSON 文件。')}finally{ev.target.value=''}
@@ -1312,13 +1348,22 @@ function draw(p,r,lead,sub,model='',steps=false){
  if(model){let det=make('details','explain');det.append(make('summary','','展开参考答法'),make('p','errBody',model));box.append(det)}
  p.replaceChildren(box);box.scrollIntoView({block:'start'});return box
 }
+function masteryControl(code){
+ const label=make('label','studyMark'),input=make('input');
+ input.type='checkbox';input.dataset.mastery=code;
+ const caption=code.startsWith('t')?'会解释':'会独立做';
+ input.setAttribute('aria-label',caption+' · '+bank[code].t);
+ input.addEventListener('change',()=>window.practiceChecks.set(code,input.checked));
+ label.append(input,document.createTextNode(caption));
+ return label
+}
 function feedback(code,txt,p){
  const q=bank[code];if(!txt.trim())return warn(p,'先写下你的答案，再提交批改。');
  const r=evalAnswer(q,txt),miss=r.pts.filter(x=>!x.hit).map(x=>x.missing||x.label);
  saveLog({id:code,title:q.t,score:r.score,max:q.max,answer:txt,missing:miss,problem:q.q});
  const box=draw(p,r,miss.length?'还可以争取 '+(r.max-r.score)+' 分':'已覆盖本题采分点','本地练习估分 · 逐项累加整数分。未识别的等价答法可用 AI 复核。','');
  const foot=make('div','bar');foot.append(act('AI 复核本题',()=>askAI(code,txt),'ai'));
- const tick=$('input[data-k="'+code+'"]');if(tick)foot.append(act(tick.checked?'已在打卡页勾选':'标为已掌握',ev=>{if(!tick.checked)tick.click();ev.target.textContent='已在打卡页勾选'}));
+ if(p.id==='fb'){box.querySelector('.gradeHead').append(masteryControl(code));window.practiceChecks.sync()}
  if(q.calc){const link=make('a','gradeAction','按步骤重算');link.href='#calc/'+q.calc;const more=make('a','gradeAction ver','换数练同类题');more.href='#drill/'+drillKey(code);foot.append(link,more)}
  if(p.id==='fb'&&personal.accept(code))foot.prepend(act('查看我的卷面版',()=>displayDraft(code,txt,true),'primary'));
  if(q.code)foot.append(act('查看程序与框图',()=>{const m=$('#model');if(p.id==='fb'){const det=$('.refanswer');det.open=true;m.querySelector('details').open=true;m.scrollIntoView()}else jump('practice/'+code)}));
@@ -1342,7 +1387,11 @@ const pool=$('#pool'),item=$('#item');
 for(const g of [...new Set(ids.map(k=>bank[k].g))])pool.add(new Option(g+' · '+ids.filter(k=>bank[k].g===g).length+' 题',g));
 function renderQ(code){
  if(!ids.includes(code))code=ids[0];if(code!==id)photoAnswer.reset();id=code;const q=bank[code];pool.value=q.g;item.replaceChildren();
- for(const k of ids.filter(k=>bank[k].g===q.g))item.add(new Option(bank[k].t+(k[0]==='q'?'　教材原图':''),k));
+ for(const k of ids.filter(k=>bank[k].g===q.g)){
+  const caption=bank[k].t+(k[0]==='q'?'　教材原图':''),option=new Option(caption,k);
+  option.dataset.caption=caption;item.add(option)
+ }
+ $('#pracMark').replaceChildren(masteryControl(code));window.practiceChecks.sync();
  item.value=id;$('#myAnswer').value=state.draft[id]||'';$('#fb').replaceChildren();$('.refanswer').open=false;
  set('#pracSource',q.g+'　/　本题 '+q.max+' 分');set('#pracTitle',q.t);showPaper($('#prompt'),code);showSolution($('#model'),code);
  $('#myVersion').hidden=!personal.accept(code);
