@@ -486,6 +486,7 @@ function set(k,rows,hint='',names=[]){
  prepared.set(q,{k,rows,names});
 }
 function scoped(s,names,k){
+ if(k==='q7-2')s=demScopes(s);
  // Segment by the actual method labels so, e.g., “快” never travels to a different method.
  const data=names.map(()=>({subject:'',text:''})),order=[];
  const tag=new RegExp(names.map(p=>'('+p+')').join('|'),'ig');
@@ -531,6 +532,9 @@ function scoped(s,names,k){
   if(/(?:相比|相比之下|相较|相对|比|相较于|优于|快于|慢于|高于|低于|不如|相对于|较)$/.test(left)&&i>0&&!/^[。;、\n]/.test(after)){
    const prev=runs[i-1].slice(1).findIndex(x=>x!=null);
    if(prev!==id){
+    if(k==='q7-2'){
+     data[prev].text+=m[0]+after;continue
+    }
     const end=after.search(/[。;]/);
     data[prev].text+=m[0]+(end<0?after:after.slice(0,end));
     after=end<0?'':after.slice(end);
@@ -577,13 +581,104 @@ function contrast(d,s){
 
 
 
-const gridNames=['规则矩形格网|(?<![不非])规则(?:方)?(?:格网|网格|网)|矩形格网|格网dem|规则栅格|格网式|栅格(?:型|结构)?|grid','(?:不规则)?三角(?:形)?网|三角剖分|三角形不规则网|tin'];
-const efficiency=quick+'|(?:管理|索引|存储|查找|内插|运算|计算|组织|处理|操作|访问|结构).{0,7}(?:方便|直接|便利|简明|容易|直观|便捷|规则|高效)|便于|方便|便捷|省事|易于|易查|好算|便于算';
+// p264/2. Keep the two representations separate; a mixed model is not itself a claim about either one.
+const gridNames=['(?<![不非])规则(?:矩形|正方形|方形|方)?(?:格网|网格|格子|网|栅格)|矩形(?:格网|网格|网)|方格网|格网(?:式|型|dem)|(?<!三角)(?<!三角形)格网(?=优点|缺点|的优点|的缺点|的优势|的好处|数据结构|方便|便于|结构|的结构|的存储|模型|存储量|[:;,。])|栅格(?:型|结构|网)?|(?<![a-z])grid(?![a-z])','(?:不规则|非规则)?三角(?:形)?(?:格网|网格|网)|三角剖分|三角形不规则网|(?<![a-z])tin(?![a-z])'];
+const hybrid=/格网与三角网混合(?:形式|网|模型)?|(?:grid|规则矩形格网|矩形格网|规则格网|规则网)[-–—_+／/·与和、]*(?:tin|不规则三角网|三角网)(?:的)?(?:相结合|混合|组合|结合|复合)(?:形式|结构|模型|网)?|(?:grid[-—_+·]tin|tin[-—_+·]grid)(?:式|型)?(?:dem)?/i;
+function demScopes(s){
+ return s.replace(new RegExp(hybrid.source,'ig'),'。混合网').replace(/混合网[^。;]*?(?=[。;]|$)/g,t=>t.split(/[,，]/).map((v,i)=>i?v:'').join(','))
+  .replace(/第(?:一|1)(?:种|类)形式/g,'第一种').replace(/第(?:二|2)(?:种|类)形式/g,'第二种')
+
+}
+// Clauses are already assigned to a single method. Do not reward a bare "复杂", "方便" or "地形".
+const demSignals={
+ gridPro:[
+  /(?:存[储贮]|数据|存放|储存)(?:所需|的|占用)?(?:空间|量|容量|开销|成本|需求)(?:相对|比较|较|很|最|更|偏)?(?:小|少|低|省)|(?:少占|节省|节约|省|占用较少)(?:了)?(?:存[储贮]|内存|空间)|(?:所需|占用)(?:的)?(?:存[储贮])?(?:空间|内存)(?:较|很|最|更)?(?:小|少)/,
+  /(?:便于|方便|易于|易|利于|容易|好)(?:数据的?|进行|直接|计算机|使用和|存[储贮]和|组织和|组织与|统一|快速|程序)?(?:管理|存[储贮]|组织|处理|运算|计算|内插|插值|索引|检索|查找|定位|查询|访问|使用|实现|操作|编码|读写|集成|叠加)/,
+  /(?:结构|索引|行列|存[储贮]|管理|查找|访问|定位|计算|内插|插值|运算|操作|组织|实现|使用|处理|查询|检索|读取|寻址|数据格式)(?:和|与|及|均|都|也|更|最|较为|比较|相对|较|很|非常|起来|十分|上|更为|简单又|直接|可|快速|处理|方便|速度|效率|计算|管理|查找|使用|运算|索引|存[储贮]){0,5}(?:方便|便利|简单|容易|便捷|简便|直观|简洁|简明|快捷|直接|高效|快|效率高|简化|规则)/,
+  /(?:只需|仅需|只用|只要|仅|只)(?:要|记录|存[储贮]?|保存|保留|给出|知道|读取|计算|格网点|各点|的){1,5}(?:高程|z值|高度|行列号)|(?:行列号?|下标).{0,9}(?:恢复|确定|得到|推算|直接|计算).{0,5}(?:坐标|位置|x)|(?:可|能)(?:以)?直接(?:寻址|索引|定位|查找|计算)|(?:索引|检索|计算|运算|处理|管理|访问|存储|查找|定位|查询|使用)(?:较|很|更)?(?:方便|速度快|效率高|简便|简单|便捷|便利)|(?:计算量|运算量|开销)(?:更|比较|较|很)?(?:小|低|少)|(?:速度快|效率高|好算|易查|易管理)/
+ ],
+ gridCon:[
+  /(?:会|可能|易|容易|有时|往往|常常)?(?:遗漏|遗失|忽略|丢失|损失|漏掉|忽视|缺失|漏失|漏采|丢掉|丢|抹去|抹平|错过|丧失|丢弃|舍弃|漏)[^,;。:]{0,13}(?:细节|细部|特征点?|特征线|地形信息|地貌信息|地表信息|地面信息|陡坎|山脊|沟谷|地形变化|起伏|断裂线)(?:信息|数据|点|线)?(?!损失很小)/,
+  /(?:细节|细部|特征线?|断裂线|陡坎|山脊|地形信息|地表信息|地面信息|特征点|地貌信息)(?:信息|数据|的|处|可能|易|容易|会|往往|被|遭到|出现|有|产生|发生){0,5}(?:遗漏|损失|丢失|漏掉|漏失|忽略|缺失|被抹平|丢掉|丢|不全|丧失)(?!少|很少|小|很小)/,
+  /(?:不能|无法|不易|不宜|很难|难以|难|较难|不善于|没法|不适于|不适合|不利于|不便于)(?:准确|真实|精确|充分|完整|很好|较好|细致|细腻|有效|清楚|的|地|对|详细|如实|很好地|灵活|精细|直接){0,4}(?:表达|表示|表现|描述|反映|保存|还原|保留|体现|展示|模拟|刻画|顾及|兼顾|适应|捕捉|拟合|展现|描绘|处理|反应|记录|兼容)[^,;。:]{0,14}(?:地形|结构|地貌|地表|起伏|细节|细部|特征|山脊|山谷|断裂|陡坎|变化)(?:表面|线|点|信息|变化|和细部|与细部|特征|的细节)?/,
+  /(?:地表|复杂地形|地貌|地形|陡坡|细部|细节|精细地形|局部变化|特征线)[^,;。:]{0,9}(?:表现|表达|表示|描述|精度|适应性|保真度|还原|刻画|反映|拟合|保留|还原度|分辨率|捕捉|处理)(?:的|能力|效果|精度|力|得|比较|很|相对|较|不够){0,4}(?:差|低|弱|不足|粗糙|有限|不高|不准|欠佳|不好|不准确|不精确|不精细|不完整|不充分|不够精细|不够好)|(?:表达|描述|表示|反映|还原|体现|刻画|拟合|顾及)(?:不准确|不够准确|不出|不好|不够好|不够充分|不了|不全)[^,;。]{0,8}(?:细节|地形|地表|地貌|特征|细部)/,
+  /(?:复杂地形|复杂地表|地形复杂|起伏大|起伏变化大|陡峭|陡坡|陡坎)[^,;。:]{0,12}(?:失真|不够精确|细节少|误差大|不够准确|精度不高|表达不佳)|(?:格距|格网间距|网格间距|网格尺寸|间隔)(?:取得?|选得?|选取|设置|太|过|较|偏|很){1,3}(?:大|小|粗|细)|(?:受制于|受限于|依赖于?|取决于)(?:网格|格网|格距|分辨率)|(?:不能|无法|难以)(?:随|按|根据|灵活|动态|自适应|自由)[^,;。]{0,12}(?:变化|布点|调整|改变|加密)|(?:适应性|灵活性|分辨率)(?:比较|较|很)?(?:差|弱|低|不足)|布点不灵活/,
+  /(?:平坦地区|平坦处|平地|平缓地区|平缓区域|平原区)?(?:易|容易|会|存在|产生|有|大量|较多|很多|的|数据|采样点|存[储贮]|信息|值){0,6}冗余(?!少|小|低|很少|较少|较小|较低|度低)|(?:浪费|占用大量)(?:了|过多|较多)?(?:数据|空间|内存|存[储贮])|(?:数据量|冗余度|计算量|存[储贮]量)(?:较|很|过|太)?(?:多|大|高)/
+ ],
+ tinPro:[
+  /(?:表示|表达|表现|刻画|保留|捕捉|反映|描述|还原|模拟|呈现)(?:了|出|的)?(?:复杂|各类|多种|局部|细微)?(?:地表|地貌|地形|地面|起伏)(?:的|信息|细部|细节|特征|变化|能力|效果|精度|得|比较|较|很|更加|更){0,5}(?:好|强|准确|精确|完整|清晰|细致|充分|逼真|精细)/,
+  /(?:能|可|能够|可以)?(?:很好|较好|更好|准确|精确|真实|灵活|精细|充分|有效|细致|细腻|详细|完整|较准确|很准确|更准确|更精确|精确度高)(?:地|的)?(?:反映|反应|表达|表示|表征|记录|描述|表现|模拟|顾及|兼顾|刻画|描绘|体现|展现|还原|保留|保持|适应|拟合|呈现|处理|利用|保存|捕捉|涵盖)[^,;。:]{0,9}(?:地貌|地形|地表|地物|细节|细部|起伏|特征|断裂线|山脊|陡坎)(?:信息|特征|表面|细节|点|线|变化|结构|和细部|点、线){0,3}/,
+  /(?:表示|表达|表现|还原|刻画|处理|拟合|适应|模拟|描述|反映|反应|用于|应对|适合|保留|体现)(?:于|好|了|较好|各种|较|更|地表|地形)?(?:地势|起伏|地貌|地形|地表)?(?:复杂|陡峭|多变|变化大|起伏大|起伏剧烈|破碎)(?:的|地区|条件下|区域|山区)?(?:地形|地表|地貌|曲面|山地|情况|地段|地势|区域|地区|起伏|地面)(?:表面|信息|变化|特征|的细节|比矩形格网精确)?|(?:适应|适合|适用于|因地制宜|顾及|保留|保存|兼顾|保持|考虑|捕捉|照顾|利用|突出|纳入|准确表示|准确反映)(?:了|好|更多|关键|地形|地貌|地表|地物|的|重要|各种|复杂|不同|明显|细微|较多|细小){0,6}(?:特征线|特征点|特征|断裂线|细节|细部|山脊|陡坎|山谷|地形变化|起伏|地形)(?:点、线|点和线|点线|线|点|变化|信息)?/,
+  /(?:地形|复杂地形|地面|地表|地貌|细节|细部|特征|起伏|精度|保真度|适应性)(?:变化|条件下|复杂|的|得|信息|更加|表达|表示|刻画|描述|表现|反映|拟合|适应|精度|有|能力|力|效果|性|保留|局部|也|比较|更|较|很|都|最|相对){0,8}(?:准确|精确|好|高|强|清楚|灵活|完整|精细|丰富|优于|逼真|细致)|(?:表达|拟合|表征|还原|精度|保真度|适应性)(?:较|很|相对|更|比较|更加)?(?:好|强|高|精确|准确)|(?:地形|地貌|地表)(?:的)?(?:适应性|还原度)(?:较|很|更)?(?:高|好|强)/,
+  /(?:灵活|自适应|按需|变密度)(?:地)?(?:采样|布点|取点|选点|加密|调整|设置|分布)|(?:布点|采样|取点|选点|点位|表示方式)(?:更|很|较)?灵活|(?:按|随|根据|依据|依照|适应)[^,;。]{0,14}(?:加密|减密|布点|采样|疏密|密度|密集|调节|取点|设置点|调整点|选择点)|(?:能|可|局部|适当|区域|复杂处|起伏大|变化大|变化快|地方|陡坡|陡处|需要时|大处|快的地方|复杂地区)(?:的|处|地区|部位)?(?:加密|布点密|多采|多布点|密集)|(?:平坦|平缓|平地).{0,6}(?:少采|稀疏|少布点|少用点)|疏密(?:有致|可变|灵活|不一|可调)|因地制宜/,
+  /(?:地形|地势|地貌|分布|测区|地区|起伏|坡度)[^,;。]{0,12}(?:灵活调整|适当加密|灵活加密|可加密|适当减少)|(?:点位|采样点|取样点|密度|布点)(?:分布|间距|设置|可以|可)?(?:灵活|加密|变化|调整)|(?:适应|反映|保留|表现|顾及)(?:能力|特征点|细节)(?:更|比较|较)?好|(?:节省|减少|降低|少用|减小)(?:了|所需|采样|的|数据|冗余|高程){0,4}(?:点数|点|数据量|存[储贮]空间|空间|冗余)|(?:数据量|冗余度?|所需点数|采样点)(?:较|很|更|相对)?(?:少|低|小)|不(?:易|容易)(?:丢失|遗漏|漏掉)(?:地表|地形|的)?(?:细节|细部|特征)/
+ ],
+ tinCon:[
+  /(?:数据(?:和|及|与))?(?:数据|存[储贮]|储存|计算|运算|信息|开销|工作)(?:的|所需)?(?:量|空间|容量|开销|代价|成本|负担|需求|复杂度)(?:比较|相对|较为|较|更|很|偏|过|非常|大幅|也|都|最|会|明显|要|比较大|太){0,3}(?:多|大|高|重|增加)|(?:占用|需要|耗费|需占|消耗)(?:大量|更多|更大|较多|较大|额外|很大|大量的)(?:的)?(?:存[储贮]|空间|内存|数据|计算)|(?:费|耗|占)(?:内存|空间|存[储贮])|(?:开销|代价|成本)(?:较|很|更)?(?:大|高)/,
+  /(?:数据结构|结构|管理|拓扑|查找|定位|计算|查询|检索|建网|构网|组网|构建|建模|维护|实现|使用|数据组织|算法|操作|搜索|存[储贮]|处理|运算|组织|插值|内插|三角剖分|邻接|索引|寻址|找三角形)(?:和|与|及|也|上|比较|较|较为|相对|更|最|很|都|较为|要|非常|比较的|十分|起来|略|关系|结构|信息|数据|管理|计算|使用|存[储贮]|维护|难度|程度|费时|操作|索引|三角形){0,6}(?:复杂|困难|麻烦|繁琐|繁杂|繁复|不方便|不便|不易|低效|慢|费时|耗时|难度大|难度高|难|效率低|成本高|成本大)(?!地形|地表|条件|区域|地貌|地区|情况|环境|曲面|起伏|山区|场景)/,
+  /(?:不利于|不方便|不便于?|不容易|不易|难以|较难|很难|难于|难|不够方便|更难)(?:进行|直接|统一|使用[与和]?|快速|有效|高效|组织和|利用|数据|的|实现){0,4}(?:管理|使用|存[储贮]|维护|建网|组网|定位|查询|查找|索引|检索|计算|运算|内插|处理|组织|搜索|实现|操作|访问|确定|找出)/,
+  /(?:要|需要|须|需|必须|还得|额外)(?:另|增加|还|同时|特别|记录|保存|建立|维护|存[储贮]?|考虑|构建|点的|各点|坐标|各顶点|三角形|邻接|连接|相互|与|和|的|空间|数据|之间|每个点|平面|位置|及|信息|额外){1,12}(?:拓扑|邻接|相邻|连接关系|边表|邻接表|坐标和连接)(?:信息|结构|关系)?|(?:寻找|找|确定|定位|查找)(?:包含|所属|所在|点所在|点的|待插点的|待求点的|该点|包含点的|某点的|对应的|当前的){0,3}三角形[^,;。]{0,10}(?:慢|难|麻烦|复杂|耗时|费时)|(?:效率|速度)(?:较|很|相对)?(?:低|慢)/
+ ]
+};
+const demIntro=/^(?:[一二三12][.、:]?|[(:\s]+|的|其|主要|为|是|有(?!时)|在于|就是|表现为|它|该模型|这种方法|而|则|此外|还有|同时|但是|但|不过|然而|相反|也|且|具有|并且|并|可见|则是|可以看出|即|优点|缺点|优势|劣势|局限性?|不足|特点)+/;
+const demNegative=/(?:不是|不必|不应|不会|不容易|不易|不能|没有|并非|无法|没法|没|不可能|不够|无需|不需|否认|并不|不|未|无|非|避免|消除|克服|减少|降低|防止|不存在)(?:会|是|能|出现|导致|产生|造成|进行|存在|很|太|更|那么|需要|容易|较好|很好|地|直接|得到|可以|把|将|对|准确|精确|明显|的|任何|有|比以前|明显的){0,4}$/;
+function demEvidence(seg,kind){
+ if(!seg.subject)return {ok:false,evidence:[]};
+ const pro=kind.endsWith('Pro'),matches=[];
+ let denied=false,misplaced=false;
+ const subjects=new RegExp('^(?:'+gridNames.join('|')+')(?:dem|模型|法)?','i');
+ for(let part of seg.text.split(/[。;,!?]|(?=(?:但是|但(?!是)|不过|然而|缺点|优点|优势|劣势|局限性|不足之处))/)){
+  part=part.replace(subjects,'').replace(/^的/,'').replace(/^\s*[:：]/,'');
+  if(!part.trim()||part.length>800)continue;
+  const heading=/^(?:其|主要)?(优点|优势|好处|缺点|不足|缺陷|劣势|局限)/.exec(part);
+  for(const rx of demSignals[kind]){
+   for(const m of part.matchAll(new RegExp(rx.source,'ig'))){
+    const before=part.slice(0,m.index),after=part.slice(m.index+m[0].length);
+    if(/(?:没有|并无|不会|不需要|无需|避免了?)(?:任何|需要|额外|特别|数据|存在|出现|更多|的|明显|存储|产生|大量|很大|过多|太多){0,5}$/.test(before)||demNegative.test(before)||/^(?:这个说法|的说法|的观点)?(?:不对|不成立|是错的|不正确|是错误的|是假的)/.test(after)||/^(?:不|很少|较少|不明显|小|少|很低|较低|更少)/.test(after)&&/(?:冗余|复杂|损失|遗漏|困难)$/.test(m[0])){denied=true;continue}
+    if(heading&&/优点|优势|好处/.test(heading[1])!==pro){misplaced=true;continue}
+    if(kind==='gridCon'&&/(?:冗余|浪费)/.test(m[0])&&/(?:降低|减少|避免|消除|防止|较少|很少|更少|减小|无|少)(?:了|的|产生|数据|存储|很大)?$/.test(before)){denied=true;continue}
+    if(kind==='tinPro'&&/(?:不准确|不准|不好|不够|很差|能力差|精度低|效果差|较差|困难|不佳|较低|麻烦|复杂度高)/.test(after.slice(0,9))){denied=true;continue}
+    if(kind==='tinCon'&&/复杂$/.test(m[0])&&/^(?:度(?:低|小|不高)|的?(?:地形|地貌|地表|区域|山区|条件|环境|场景|情况|地区|地段))/.test(after))continue;
+    const quote=part.replace(demIntro,'').replace(/[:：]$/,'');
+    const evidence=quote.includes(m[0])&&quote.length<=36?quote:m[0];
+    if(!matches.includes(evidence))matches.push(evidence);
+    if(matches.length===2)break
+   }
+   if(matches.length===2)break
+  }
+  if(matches.length===2)break
+ }
+ return {ok:matches.length>0,evidence:matches,error:matches.length?'':misplaced?'请检查优点和缺点是否写反。':denied?'这一处带有否定或相反的判断，请核对表述方向。':''}
+}
+function demConcept(s,kind){
+ const neg=/(?:并非|不表示|不是|不叫|不指|不属于|不等于|不同于|不等同于|不代表|并不是|不能叫|不能称为|不是指|不相同)$/;
+ const found=ev=>({ok:!!ev,evidence:ev?[ev]:[]});
+ const same=/(?:dem|数字高程模型)[^。;]{0,8}[。;]?(?:本书|本教材|教材|在本书中|在教材中)?(?:也称|也叫|又叫|亦称|又称)(?:它|其)?为?(?:数字高度模型|dhm)|(?:dem|数字高程模型)(?:又称为?|也称为?|也叫|亦称为?|又叫|又名|就是|为|是|即|等同于|[=(/])(?:dhm|数字高度模型)|(?:dhm|数字高度模型)(?:又称为?|也称为?|也叫|亦称为?|又叫|又名|就是|为|是|即|等同于|[=(/])(?:dem|数字高程模型)|(?:dem|dhm|数字高程模型|数字高度模型)[与及和、跟/](?:dhm|dem|数字高度模型|数字高程模型)(?:的|是|在本书中|在教材中|含义|意义|表示|指|两者|等|概念|本质|实质|上|完全|均|都){0,6}(?:同义|同一|相同|等价|一致|同指|一样|等同|同名|同一个|均指|都指|都是|均为|一个意思|一个概念)|(?:dem|数字高程模型)[^。;]{0,22}(?:又称为?|也称为?|亦称为?|别名为?|也叫|又叫|又名|同义词是)(?:dhm|数字高度模型)|(?:dhm|数字高度模型)(?:与|跟|和)(?:dem|数字高程模型)(?:是)?同义/;
+ const contradiction=/(?:dhm|dem)(?:与|和|跟|、|及|同)(?:dhm|dem)(?:意义|含义|概念|是)?(?:不相同|不同|不一样|不是同义|不等价|不等同|并非同一)|(?:dhm|dem)(?:不是|不等于|≠|并非)(?:dhm|dem)|dhm(?:是|即|=)(?:数字表面模型|dsm)/;
+ function find(rx){
+  for(const m of s.matchAll(new RegExp(rx.source,'ig'))){
+   if(neg.test(s.slice(0,m.index)))continue;
+   return m[0].replace(/\b(?:dtm|dem|dhm|tin|grid)\b/g,v=>v==='grid'?'Grid':v.toUpperCase()).slice(0,40)
+  }
+  return ''
+ }
+ const nearby=/(?:dem[^。;]{0,20}dhm|dhm[^。;]{0,20}dem)[^。;]{0,24}[。;]?后?(?:二者|两者|两种叫法)(?:的|在本书中|是|含义|意义|完全){0,3}(?:同义|等价|等同|相同|一致|一个意思|一样)/;
+ const relation=contradiction.test(s)?'':find(same)||find(nearby);
+ if(kind==='dtm')return found(find(/数字地面模型|数字地形模型|dtm(?:是|指|表示|描述|记录|用|包括|反映|包含|为|[:(])[^。;,]{0,22}(?:地面属性|地表属性|地形属性|地表特征|地形特征|地形信息|裸地|裸露地面|多种属性|地面模型)/));
+ const elevation=find(/数字高程模型|dem(?:是|指|表示|描述|记录|用|包括|反映|包含|为|仅|取|[:(])[^。;,]{0,18}(?:高程|地面高度|高程值|高度信息)/);
+ const height=contradiction.test(s)?'':find(/数字高度模型|dhm(?:即|是|指|表示|描述|仅|取|为|[:(])[^。;,、]{0,10}(?:地面高度|高度|高程|高度模型)/);
+ // Equivalence can carry an explicitly stated definition, but an acronym pair alone defines neither model.
+ if(kind==='dem')return found(elevation||(height&&relation));
+ if(kind==='dhm')return found(height||(elevation&&relation));
+ if(contradiction.test(s))return {ok:false,evidence:[],error:'本题按教材用法，DEM 与 DHM 同义。请检查是否与 DSM 混淆。'};
+ return found(relation||find(hybrid))
+}
+const demPoint=(label,key,hint)=>({...one(label,'@dem',hint),key});
 set('q7-2',[
- row('三种数字模型及其关系',one('DTM 的含义','dtm|数字地面&属性|地表特征|地形特征|数字地面模型|地形信息','DTM 描述地面属性的空间分布。'),one('DEM 的含义','dem|数字高程&高程|地面高度','DEM 用数字表示地面高程。'),one('DHM 的含义','dhm|数字高度&高度|高程|同义|同一|同指|同名|别名|等同|=','DHM 指数字高度模型。'),one('DEM 与 DHM 的关系','dhm|数字高度&dem|数字高程&又称|也称|又叫|同义|又名|也叫|同一|相同|等价|同指|就是|一样|别称|均为|都是|等同|也可称|(?:dem|dhm)[(=/]|(?:dem|dhm)即','本书这里将 DEM 和 DHM 作为同义称呼。','(?:dem|dhm)(?:与|和|、|及|同)(?:dem|dhm)(?:意义)?不(?:同|一样)')),
- named(0,'规则格网',one('优点',efficiency,'行列索引直接、计算方便。'),one('缺点','冗余|浪费|漏掉|漏失|损失|丢失|难以|不能|不易|不足|不灵活|不适|数据量大|占用空间|依赖格距|格距过大|受.{0,5}格距|难表|难刻画','如平地存储冗余，陡坎细节易遗漏。')),
- named(1,'不规则三角网（TIN）',one('优点','适应|灵活|加密|疏密|少用点|节省|省空间|数据量小|冗余(?:较|更)?(?:小|少|低)|精度高|特征线|保留|断裂线|地形起伏|因地制宜|表达好|细节好','能随地形调整点密度，保留特征线。'),one('缺点',cost+'|拓扑|麻烦|需存|难|不便|不易|耗空间|开销|数据结构繁','需存拓扑，定位三角形较复杂。'))
-],'三个概念及关系共 4 分。两种形式各 3 分，分别写名称、一条优点和一条局限。',gridNames);
+ row('数字模型与表示形式',demPoint('DTM 的含义','dtm','DTM 是数字地面模型。'),demPoint('DEM 的含义','dem','DEM 是数字高程模型。'),demPoint('DHM 的含义','dhm','DHM 是数字高度模型，本教材中与 DEM 同义。'),demPoint('同义关系或混合形式','relation','说明 DEM 与 DHM 同义，或指出 Grid-TIN 混合形式。')),
+ named(0,'规则矩形格网',demPoint('优点','gridPro','如存储量小，便于管理、索引或计算。'),demPoint('缺点','gridCon','如易遗漏地形细节，或平坦区数据冗余。')),
+ named(1,'不规则三角网（TIN）',demPoint('优点','tinPro','如能较准确地表达复杂地形、保留地貌特征或灵活布点。'),demPoint('缺点','tinCon','如数据量较大、数据结构复杂或不便管理。'))
+],'规则格网和 TIN 各 3 分，名称、优点、缺点各 1 分。三个模型的含义各 1 分。另 1 分可答 DEM 与 DHM 同义，或补充 Grid-TIN 混合形式，不重复计分。',gridNames);
 set('q7-9',[
  named(0,'移动曲面拟合',one('优点','适应|灵活|适合局部|局部性好|平滑|降噪|抑制噪声|抗噪|顾及局部|拟合效果好|精度高|计算量小|计算简单','局部适应性好，可以平滑噪声。'),one('缺点','病态|共线|点太少|不连续|跳变|不稳定|突变|不光滑|敏感|受.{0,9}影响|需.{0,6}选点|耗时|计算量大|接边|参考点不足','布点不良易病态，换邻域可能不连续。')),
  named(1,'多面函数',one('优点','精度高|精确|全局性|整体|穿过|通过|逼近|光滑|平滑|连续性好|保真|适[应合].{0,5}散点','整体性强，精确内插可以穿过已知点。'),one('缺点',cost+'|敏感|存储|内存|方程组大|大型|难选|病态|占空间','大方程组开销较高，也可能对核参数敏感。')),
@@ -706,6 +801,7 @@ for(const [k,q] of Object.entries(bank)){
 
 
 function runPart(p,seg,groups,str){
+ if(p.pat==='@dem')return /^(?:grid|tin)/.test(p.key)?demEvidence(seg,p.key):demConcept(str,p.key);
  if(p.pat==='@maxSim'||p.pat==='@minDiff'){
   const i=p.pat==='@maxSim'?0:1;
   const names=['相关(?:函数|系数)|互相关|协方差|ncc|相似性指标','ssd|sad|绝对差|绝对值和|差平方和|平方差|差异性指标|差异度|差异函数'];
@@ -881,6 +977,38 @@ function examine(k,txt){
   for(const [j,pat,why]of badClaims[k]||[])if((idx===null||idx===j)&&pat.test(prep(s))){notes(s,why);dropped.add(j);found=true}
   return found
  };
+ // Use just the credited phrases. Keep the learner's order and wording; never carry over a dangling list or a negated claim.
+ if(k==='q7-2'){
+  const [intro,...methods]=data.pts.map(g=>g.details);
+  const modelDefs=['DTM 为数字地面模型','DEM 为数字高程模型','DHM 为数字高度模型'];
+  const combined=prep(raw);
+  const relation=intro[3].evidence[0]||'';
+  const mixed=hybrid.test(combined);
+  const saysSame=!!relation&&!hybrid.test(relation);
+  const cleanName=(word)=>word.replace(/^(?:格网|栅格|矩形网|grid)$/i,'规则矩形格网').replace(/^tin$/i,'TIN');
+  for(const j of [0,1,2]){
+   const evidence=intro[j].evidence[0]||'',full=['数字地面模型','数字高程模型','数字高度模型'][j];
+   const own=intro[j].ok&&evidence.includes(full);
+   const sent=modelDefs[j];
+   if(j===0)push(sent,j,own?'mine':'add');
+   else add(sent,own?'carry':'join',0)
+  }
+  if(!saysSame)add('本教材中 DEM 与 DHM 同义','join',0);
+  else push('本教材中 DEM 与 DHM 同义',0);
+  if(mixed)push('除规则格网和 TIN 外，还有 Grid-TIN 混合形式',0);
+  const orderOf=i=>{const pos=demScopes(combined).search(new RegExp(gridNames[i]));return pos<0?Infinity:pos};
+  const seq=[0,1].sort((a,b)=>orderOf(a)-orderOf(b));
+  for(const i of seq){
+   const [name,pro,con]=methods[i],card=methodBits[k][i+1];
+   const label=cleanName(name.evidence[0]||card[0]);
+   const quality=part=>part.evidence[0]?.replace(/^(?:的|主要|优点是|缺点是|优点为|缺点为|:|有以下特点)+/,'').replace(/(?:,|、|和|与|及|且|但|而|。)+$/,'');
+   const adv=quality(pro)||card[1],limit=quality(con)||card[2];
+   const split=style.list||/优点|缺点|优势|劣势/.test(raw);
+   push(label+(/^[A-Z]/.test(label)?' ':'')+(split?'的优点是':'')+adv,i+1,pro.ok?'mine':'add');
+   add((split?'缺点是':'但')+limit,con.ok?'carry':'join',i+1);
+  }
+  return finish(false)
+ }
  if(k==='z9'){
   const values=['VirtuoZo','JX4','InPho','SSK','LPS','DPGrid'],rx=/virtuozo|jx-?4|inpho|ssk|lps|dpgrid/ig,names=[];
   for(const m of raw.matchAll(rx)){const a=values.find(x=>x.toLowerCase()===m[0].replace('-','').toLowerCase());if(a&&!names.includes(a))names.push(a)}
@@ -1067,10 +1195,10 @@ function examine(k,txt){
   const chunks=[];let n=0;
   const choice=style.list||style.multi||style.arrow||parts.filter(x=>x.kind!=='join').length>4;
   for(const p of parts){
-   const continuation=p.kind==='join';
+   const continuation=p.kind==='join'||p.kind==='carry';
    const prefix=continuation?'，':n?(names?'、':style.arrow?' → ':choice?'。\n':'。'):'';
    const marker=style.list&&!continuation&&!names?style.marker(n):'';
-   chunks.push({t:prefix+marker+p.text,kind:p.kind});if(!continuation)n++
+   chunks.push({t:prefix+marker+p.text,kind:p.kind==='carry'?'mine':p.kind});if(!continuation)n++
   }
   if(chunks.length)chunks[chunks.length-1].t+='。';
   return {chunks,text:chunks.map(z=>z.t).join(''),style:style.name,kept:keep.length,added:chunks.filter(x=>x.kind!=='mine').length,fixes,aside:aside.filter(Boolean).slice(0,3),code:!!q.code}
@@ -1307,10 +1435,11 @@ const bank=window.questionsData,ids=Object.keys(bank),{defs,num,f,parse}=window.
 const storeKey='whu.photo.2026-12-27.rubric.1';
 let state={draft:{},log:[]},id='q5-5',wrongOnly=true,prevRoute='',safe=true;
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify({...state,edition:3}));safe=true}catch{safe=false;set('#saving','批改记录未保存，请导出备份')}set('#errCount','待改 '+state.log.filter(t=>t.score<t.max).length+' · 已练 '+state.log.length+' 题')}
+function ruleEdition(code){return code==='q7-2'?5:4}
 function reassess(v){
- if(v.type||v.previous||v.gradeVersion===4||!ids.includes(v.id)||typeof v.answer!=='string'||!v.answer.trim())return v;
+ if(v.type||v.previous||v.gradeVersion>=ruleEdition(v.id)||!ids.includes(v.id)||typeof v.answer!=='string'||!v.answer.trim())return v;
  const q=bank[v.id],r=evalAnswer(q,v.answer);
- return {...v,priorScore:v.score,score:r.score,max:r.max,gradeVersion:4,rescored:true,missing:r.pts.filter(x=>!x.hit).map(x=>x.missing||x.label)}
+ return {...v,priorScore:v.score,score:r.score,max:r.max,gradeVersion:ruleEdition(v.id),rescored:true,missing:r.pts.filter(x=>!x.hit).map(x=>x.missing||x.label)}
 }
 window.DrillIndex={"bil": 1, "net": 1, "bundle": 1, "scale": 1, "depth": 1, "peak": 1, "ncc": 1, "sgm": 1, "quant": 1, "cell": 1, "slope": 1, "tin": 1, "iter": 1, "ortho": 1, "stereo": 1};
 function validate(raw){
@@ -1319,7 +1448,7 @@ function validate(raw){
 }
 try{let s=localStorage.getItem(storeKey);if(s)state=validate(JSON.parse(s))}catch{}
 window.readPractice=()=>({...state,edition:3});window.restorePractice=raw=>{state=validate(raw);persist();renderQ(id);showLog()};
-function saveLog(rec){state.log=[{...rec,gradeVersion:4,date:new Date().toLocaleString('zh-CN',{hour12:false})},...state.log.filter(t=>t.id!==rec.id)].slice(0,120);persist()}
+function saveLog(rec){state.log=[{...rec,gradeVersion:ruleEdition(rec.id),date:new Date().toLocaleString('zh-CN',{hour12:false})},...state.log.filter(t=>t.id!==rec.id)].slice(0,120);persist()}
 function jump(to){if(location.hash==='#'+to)route(true);else location.hash=to}
 function warn(p,msg){const v=make('div','warn',msg);p.replaceChildren(v);v.scrollIntoView({block:'nearest'})}
 function draw(p,r,lead,sub,model='',steps=false){
@@ -1400,7 +1529,7 @@ function renderQ(code){
  set('#how',q.guide||(q.blanks?'按顺序只写各空答案，用顿号分隔。':q.code?'先看原图，画起点、循环、判定和结束。参考答案内可展开完整程序。':id[0]==='t'?'用一两句说清对象、条件和作用。':id==='q5-6'?'写两行中间结果，保留小数。也可以在“上传计算题”选双线性内插。':id==='z9'?'写出五个不同名称，大小写不限。':'先根据题干圈出动词。问原理写清条件和因果，问过程写输入、步骤和输出。'));
  const files=$('#look');files.replaceChildren();if(q.calc){const link=make('a','gradeAction ver','看例题 · 换数练习');link.href='#drill/'+drillKey(code);files.append(link)}for(const [label,url,filename] of q.files){const a=make('a','file',label);a.href=url;a.title=filename;a.target='_blank';a.rel='noopener';files.append(a)}
  if(q.calc){const a=make('a','gradeAction','用计算模板练一遍');a.href='#calc/'+q.calc;files.append(a)}
- const last=state.log.find(v=>!v.previous&&v.id===code);set('#lastTry',last?last.date+(last.rescored?'　按新规则重评　':'　')+last.score+' / '+last.max+' 分。'+(last.missing.length?'可到错题复练查看遗漏。':'已通过。'):'暂无作答。先写一版，不确定的地方也可以分点写。');
+ const last=state.log.find(v=>!v.previous&&v.id===code);set('#lastTry',last?last.date+(last.rescored&&last.id==='q7-2'?'　按新规则重评（原 '+last.priorScore+' 分）　':last.rescored?'　按新规则重评　':'　')+last.score+' / '+last.max+' 分。'+(last.missing.length?'可到错题复练查看遗漏。':'已通过。'):'暂无作答。先写一版，不确定的地方也可以分点写。');
  set('#draftInfo',safe?'本机自动保存':'本次页面内有效')
 }
 pool.onchange=()=>jump('practice/'+ids.find(k=>bank[k].g===pool.value));
@@ -1439,7 +1568,7 @@ function showLog(){
  for(const v of records){
   const box=make('article','box'),head=make('div','rowFoot');
   head.append(make('h3','',v.title),make('b','tag '+(v.score<v.max?'miss':''),v.score+' / '+v.max),v.previous?make('small','','旧版模拟题 · 仅供回看'):act('重做',()=>{if(v.type==='drill'){drRedo(v)}else if(v.type){loadMath(v,true);jump('calc')}else {jump('practice/'+v.id);$('#myAnswer').value='';setTimeout(()=>{$('#myAnswer').value='';set('#draftInfo','复练中，输入后更新草稿')},10)}},'primary'));
-  box.append(head,make('small','',v.date+(v.rescored?'　按新规则重评':'')),make('p','',v.problem||''));if(v.missing.length)box.append(make('p','warn','需要补充　'+v.missing.join(' · ')));
+  box.append(head,make('small','',v.date+(v.rescored&&v.id==='q7-2'?'　按新规则重评（原 '+v.priorScore+' 分）':v.rescored?'　按新规则重评':'')),make('p','',v.problem||''));if(v.missing.length)box.append(make('p','warn','需要补充　'+v.missing.join(' · ')));
   if(!v.type&&bank[v.id]?.picture){const a=make('img','');a.src=bank[v.id].picture;a.style='width:100%;max-width:760px;object-fit:contain;max-height:250px';a.alt='原题';box.append(a)}
   const det=make('details','explain');det.append(make('summary','','我的答案与批改依据'),make('p','errBody',v.answer||''));if(v.type)det.append(make('p','errBody',v.steps));else {const a=make('div');showSolution(a,v.id);essayOption(a.querySelector('.twoModes'),v.id,v.answer);det.append(a)}box.append(det);list.append(box)
  }
