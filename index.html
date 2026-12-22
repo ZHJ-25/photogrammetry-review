@@ -227,6 +227,67 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
  #practice .gradeHead:has(.studyMark)>div{grid-area:2/1/3/3}
 }
 @media print{#practice .studyMark{display:none}}
+</style><style id="schedule-actions">
+/* Schedule: violet actions are distinct from blue-grey document chips. */
+#plan .task{grid-template-columns:121px minmax(0,1fr);gap:10px;padding:18px 0}
+#plan .task>.when{padding-top:1px}
+#plan .sheet{--do:#563abb;--do-line:#d7cff7;--do-wash:#f4f1ff}
+#plan .slotLine{display:grid;grid-template-columns:4.55rem minmax(0,1fr);gap:8px;align-items:start;margin:12px 0 0}
+#plan .slotLine.sources{margin-top:8px}
+#plan .slotLine .links{margin:0;gap:6px}
+#plan .slotKind{display:inline-flex;align-items:center;gap:5px;font-size:.81rem;line-height:1.45;font-weight:700;min-height:32px;color:#5538af;white-space:nowrap}
+#plan .slotKind svg{width:16px;height:16px;flex:none}
+#plan .sources .slotKind{color:#4c687a;min-height:27px}
+#plan .slotLine .file{font-size:.78rem;border:1px solid transparent;padding:3px 8px;color:#375a70;background:#eef4f7;line-height:1.55}
+#plan .slotLine a.file:hover{background:#dceaf0;text-decoration:underline}
+#plan .slotActions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#plan .slotAct,#slotBar a,.workFoot a,#fb a.slotBack{font-size:.83rem;line-height:1.4;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;font-weight:650;border-radius:7px;border:1px solid #d7cff7;background:#f3f0ff;color:#5033aa;min-height:32px;padding:5px 10px;max-width:100%;gap:.35em;box-sizing:border-box}
+#plan .slotAct:first-child,#slotBar .slotStepNext,.workFoot .slotStepNext{background:#573bbe;border-color:#573bbe;color:white}
+#plan .slotAct.done::before{content:"✓";font-weight:850}
+#plan .slotAct:hover,#slotBar a:hover,.workFoot a:hover,#fb a.slotBack:hover{background:#402493;border-color:#402493;color:white;text-decoration:none}
+#plan .slotAct:focus-visible,#slotBar a:focus-visible,#slotBar select:focus-visible,.workFoot a:focus-visible{outline:3px solid #ce7d00;outline-offset:3px}
+#plan .task.slotHere{box-shadow:inset 3px 0 #7555ca;background:#faf9ff;margin-inline:-12px;padding-inline:12px;border-radius:7px}
+.slotLine.extra{border:0;padding:0 0 10px}
+#slotBar,.workFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#slotBar{background:white;border:1px solid #e0dafa;border-left:4px solid #6b4ac4;border-radius:10px;margin:18px 0 14px;padding:11px 14px;scroll-margin-top:7px;color:#443366}
+#slotBar .slotBack{background:transparent;color:#51339f;border-color:transparent;padding-inline:4px;font-size:.91rem;font-weight:750}
+#slotBar .slotBack:hover{color:#3c207c;background:#f4f0ff}
+.slotStepper{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+#slotBar .slotWhere{color:#655b7a;font-size:.82rem;font-weight:600}
+#slotBar select{max-width:255px;min-height:34px;padding:4px 7px;border-color:#dfd9f1;font-size:.83rem;color:#3b3353;min-width:0}
+#slotBar[hidden],#work[hidden],#work article[hidden]{display:none!important}
+#work .slotCard{max-width:860px;margin:18px auto}
+#work .slotCard h2{margin:.15em 0 .5em}
+#work .overline{color:#6144b2}
+#work .slotPrompt{font-size:1rem;margin:9px 0 13px}
+#work .slotOrigin{display:block;margin:8px 0 12px;font-size:.86rem}
+#work .slotImage img{display:block;width:100%;height:auto;max-width:100%;filter:contrast(1.35)}
+#work .slotInput{display:block;font-weight:700;margin-top:18px}
+#work .slotInput small{font-weight:400;float:right;font-size:.8rem}
+#work .slotInput textarea{display:block;min-height:150px;font-weight:400;background:white;font-size:1rem;padding:12px;line-height:1.75;width:100%;resize:vertical;margin:8px 0}
+#work .slotCard details{margin:16px 0;background:#f4f9f8}
+#work .slotCard details p{white-space:pre-line}
+#work .slotCard details summary{cursor:pointer;color:#05645e;font-weight:700}
+#work .slotGrid{display:flex;gap:18px;flex-wrap:wrap}
+#work table{border-collapse:collapse;width:auto;margin:5px 0}
+#work td{border:1px solid #cfdae2;text-align:center;padding:5px 9px;min-width:2em}
+#work caption{font-size:.84rem;color:var(--muted);padding-bottom:5px}
+#work tr:nth-child(2) td:nth-child(3){color:#5336ab;background:#f2efff;font-weight:bold}
+@media(max-width:860px){
+ #plan .task{grid-template-columns:1fr;gap:5px;padding-block:14px}
+ #plan .slotLine{grid-template-columns:4.25rem minmax(0,1fr);gap:5px}
+ #plan .slotAct{min-height:36px;padding:6px 9px}
+ #plan .task.slotHere{margin-inline:-8px;padding-inline:8px}
+ #slotBar{gap:6px;padding:10px 11px;margin:12px 0}
+ #slotBar .slotStepper{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #slotBar select{grid-column:1/-1;width:100%;max-width:none;grid-row:1}
+ #slotBar .slotStepper a:only-of-type{grid-column:1/-1}
+ #slotBar .slotWhere{font-size:.8rem}
+ #slotBar .slotStepper a{min-height:36px}
+ #work .slotGrid{gap:4px}
+}
+@media (max-width:415px){#plan .slotLine{display:flex;gap:5px;flex-direction:column}#plan .slotKind,#plan .sources .slotKind{min-height:23px}#plan .slotLine .links{gap:5px}#plan .slotLine .file{padding:4px 7px}}
+@media print{#slotBar,#plan .slotLine:not(.sources),.workFoot{display:none!important}}
 </style></head><body><header><div class="wrap mast"><div class="brand"><div class="kicker"><span class="mark" aria-hidden="true">◎</span> 期末复习　/　武汉大学　 ·　2026.12.18 — 12.27</div><h1>摄影测量学<span>图解与批改</span></h1><p>12 月 27 日考试　 ·　29 道指定原题　 ·　实习周 19:30 开始</p></div>
 <div class="progress"><div class="numbers"><div><strong id="dn">0</strong> / 9 <small>完成天数</small></div><div><strong id="qn">0</strong> / 29 <small>原题已会</small></div><div><strong id="tn">0</strong> / 22 <small>名词已会</small></div></div><progress id="prog" max="100" value="0"></progress><div class="status"><span id="done">已完成 0 个时段</span><span id="saving" aria-live="polite">本机保存</span></div></div></div></header><nav><div class="wrap" role="navigation" aria-label="复习板块"><a data-view="plan" href="#plan">日程</a><a data-view="fill" href="#fill">① 填空</a><a data-view="terms" href="#terms">② 名词解释</a><a data-view="short" href="#short">③ 简答</a><a data-view="methods" href="#methods">④ 计算综合</a><a data-view="questions" href="#questions">29 道原题</a><a data-view="routes" href="#routes">航线与矩阵</a><a data-view="derive" href="#derive">公式推导</a><a data-view="practice" href="#practice">作答批改</a><a data-view="drill" href="#drill">随机计算</a><a data-view="calc" href="#calc">上传计算题</a><a data-view="mock" href="#mock">模拟卷</a><a data-view="errors" href="#errors">错题</a><a data-view="sources" href="#sources">资料</a></div></nav><main class="wrap"><section id="practice" class="panel" hidden>
 <div class="intro flexhead"><div><h2>输入答案批改</h2><p>可以打字、上传答案照片或粘贴截图。先核对识别文字，再提交批改，生成按你写法整理的卷面答案。</p></div><button class="helpBtn">了解批改方式</button></div>
@@ -341,6 +402,259 @@ nav .wrap{gap:17px;max-width:1240px}nav .wrap a{font-size:.89rem;flex-shrink:0}n
 <template id="tinDiagram"><svg class="fig" viewBox="0 0 620 230" role="img" aria-label="三角形内插值的重心权"><rect width="620" height="230" rx="12" fill="#edf6f5"/><path d="M68 35L68 185H368Z" fill="#ccece7" stroke="#06665e" stroke-width="2"/><path d="M68 35L143 147.5L368 185M143 147.5L68 185" fill="none" stroke="#286699" stroke-dasharray="5,4"/><circle cx="143" cy="147.5" r="6" fill="#a74c0a"/><g font-size="15" fill="#193f59"><text x="50" y="24">C (0,2,18)</text><text x="39" y="207">A (0,0,10)</text><text x="320" y="207">B (4,0,14)</text><text x="149" y="136">P (1,0.5)</text><text x="350" y="62">沿 AB 走 1/4，沿 AC 走 1/4</text><text x="350" y="96">剩余 1/2 是 A 的权</text><text x="350" y="130">Z＝10/2＋14/4＋18/4＝13</text></g></svg></template>
 </section></main><footer class="wrap"><span>12 月 27 日考试　/　旧题只作练习</span><a href="#sources">本地文件与备份</a><a href="#plan">回到日程 ↑</a></footer><script>(()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)], key='whu.photo.2026-12-27.v2', legacy='whu.photo.2026-12-27.v1';
+// Schedule links. No checkbox state changes on navigation.
+window.sessionPlan=(()=>{
+// Exercises missing from the graded bank use a separate self-check sheet.
+// Private copies can include page excerpts. Never present a study cue as textbook wording.
+const cards={
+ overlap:['航向与旁向重叠','画两条平行航线，每条画三个像幅。用不同阴影标出航向和旁向重叠区，并写出重叠率。','同一航线相邻两像幅沿航线的重叠为航向重叠，重叠长度除以像幅航向长度得到航向重叠率。相邻航线之间的重叠为旁向重叠，重叠宽度除以像幅旁向宽度得到旁向重叠率。'],
+ basics:['数字微分纠正','先写原始影像中需要消除的两类变形，再列出制作正射影像要用的三类输入。','逐个微小区域或像元处理影像倾斜、地形起伏引起的位置偏移，把原始影像转换到正射投影。需要原始影像、影像定向信息和地面高程模型。还需约定输出的范围、像元大小和坐标系。'],
+ '67-7':['五种坐标系','按使用顺序画五个坐标系，标注原点、轴向和相邻坐标系之间的变换。','从像平面坐标补入 −f，得到以摄影中心为原点的空间方向向量。旋转到辅助系后，沿射线乘比例因子并加摄站坐标，转为物方坐标。地面摄影测量系转入地面测量系时还要核对轴向、原点和高程基准。'],
+ '67-8':['内、外方位元素','分两列写符号、几何意义和各自确定的位置关系。','内方位为 x₀、y₀、f，确定摄影中心相对像片的位置。外方位包含摄站坐标 Xₛ、Yₛ、Zₛ 和三个姿态角，确定摄影光束在物方的位置和方向。'],
+ '67-9':['转角系统','画出课上使用的一种转角顺序，说明旋转矩阵有多少独立参数。','区分绕固定轴与绕旋转后的新轴。以课件的 Y 轴为主轴时，依次标出绕 Y 的 φ、绕新 X 的 ω、绕新 Z 的 κ。旋转矩阵的列是正交单位向量，九个元素只有三个独立参数。'],
+ '67-10':['共线条件','在纸上标出 S、a、A。先列比例关系，再消去比例因子，写两项应用。','设 R 将像空间转向物方，(U,V,W)ᵀ＝Rᵀ(A−S)。因摄影中心 S、像点 a 和物点 A 共线，(x−x₀,y−y₀,−f) 与 (U,V,W) 成比例。除以第三分量得 x−x₀＝−fU/W，y−y₀＝−fV/W。可用于交会、光束法平差和数字纠正。'],
+ '67-16':['单像空间后方交会','分清已知量、观测量和未知量，写出最少点数的计数依据及精度检核。','已知内方位与控制点地面坐标，用像点坐标 x、y 求 6 个外方位元素。每点 2 式，至少 3 个不共线且分布合理的平高点。实际多用冗余点以排除多解、检核残差。有冗余时 σ̂₀²＝vᵀPv/(2n−6)，用 σ̂₀²(AᵀPA)⁻¹ 估计参数协方差。'],
+ '67-17':['共线方程线性化','在一组初值处展开，写出一对像坐标误差方程和更新步骤。','像坐标与姿态、位置的关系是非线性的。将理论像坐标函数在初值处作一阶泰勒展开，以偏导构成两行六列的系数块。若 l＝观测值−初值计算值，则 v＝Aδ−l。逐点叠加，求改正数 δ，更新初值，直至改正数满足限差。'],
+ '103-5':['共面条件','画出基线及一对同名光线。用一个混合积写几何约束。','把左右光线方向 u₁、u₂ 转到同一坐标系。基线 B 和两条同名光线共面，故 B·(u₁×u₂)＝0。可用于相对定向，也可利用核面与像面的交线约束同名点搜索。'],
+ '103-6':['相对定向','写所选系统的五个未知量、观测量和控制条件，再说明结果还缺什么。','以连续法为例，固定左片并约定基线尺度，求 Bᵧ、B𝓏 及右片的三个转角。用左右同名像点坐标建立共面条件，每对提供一个独立条件，至少需五对。相对定向无需地面控制，所得模型的位置、方向和尺度仍待确定。'],
+ '103-10':['空间相似变换','给七个参数分组，依次标出旋转、缩放和平移的作用。','X地＝T＋λR X模。T 为三项平移，R 由三个独立角确定，λ 为统一尺度。由两系公共点建立方程，冗余观测下按最小二乘求参数。用于绝对定向和模型连接，保持形状与角度。'],
+ '103-12':['三种双像解算方法','用三行比较每条路线先求什么、需要什么控制条件，以及误差如何传递。','后交再前交先分别求两片外方位，再由同名射线求点。相对再绝对先建相对模型，再借助控制点做七参数变换。一步定向用共线条件联立求两片外方位与未知物点，联合利用观测，需要合理的初始值和充分的控制。'],
+ '147-1':['空三的目的与输入','按输入、解算、输出三栏整理一张空三流程图。','利用重叠影像中的同名点和少量地面控制点，把各片连接到统一坐标系。结合内方位、像点量测及可用的 GNSS／IMU 数据，求像片外方位与加密点坐标，减少外业控制，为立体测图和正射纠正提供基础。'],
+ '147-2':['四类点的作用','将控制点、检查点、连接点、定向点与各自用途配对。','控制点提供已知地面约束。检查点保持独立，用来评定外部精度。连接点是重叠区域的公共点，连接相邻像片、模型或航带。定向点用来建立像片或模型的定向关系。点的名称取决于用途，同一物点有时可兼具多种用途。'],
+ '147-4':['航带法和独立模型法','分别画出平差基本单元、连接关系和最终控制约束。','航带法先连接模型形成航带，再由控制点和航带公共点约束、改正航带变形。独立模型法先分别建立相对定向模型，用空间相似变换将各模型放进统一地面系，通过公共点和控制点联合解算。'],
+ '147-5':['光束法的基本思想','标出观测值、两类未知量、几何条件和统一求解的意义。','每张像片的一束摄影光线是基本单元。直接以像点坐标为观测值，以共线条件建立各片外方位与待定点坐标的联系。通过控制约束和公共点统一平差，避免先建模、再逐级传递误差，可统一考虑观测权和系统误差。'],
+ '147-6':['初始值与迭代','给摄站位置、姿态角和待定点各写一种初值来源，再分析误差过大的后果。','共线方程非线性，线性化需要接近真值的初值。可由 POS 提供摄站与姿态近似值，也可借助控制点后交或已定向的模型。利用初始外方位前交得到待定点近似坐标。POS 快但需校准，后交依赖控制分布，逐模型连接可能积累误差。'],
+ '147-7':['两类误差方程','分别写固定平高控制点和加密点对应的误差式，在式中圈出常数项。','取 l＝观测像坐标−按初值算出的像坐标。固定平高点不含物点坐标改正，v＝Aδe−l。加密点另含三个坐标改正，v＝Aδe＋Bδp−l。A 为外方位偏导块，B 为物点坐标偏导块。每个点次提供 x、y 两行。'],
+ '147-8':['四片网图计数与消元','按固定平高控制点计数。先写每片点次和不同加密点号，再画 A、B 的分块结构，按点消元。','每片各 6 点，合计 24 点次。3–6 号共 4 个加密点。n＝2×24＝48，t＝4×6＋4×3＝36，r＝12。A 为 48×24，B 为 48×12。由 v＝Aδe＋Bδp−l 得法方程两行 Uδe＋Wδp＝u、Wᵀδe＋Vδp＝w。消去物点后，(U−WV⁻¹Wᵀ)δe＝u−WV⁻¹w。四片共用加密点，改化矩阵的 4×4 个 6 阶块均为结构非零块。'],
+ '147-11':['自检校','写出普通光束法中需要增加的参数、对应的误差来源及目的。','把畸变等系统性影响用附加参数描述，与外方位及物点坐标共同估计。目的在于削弱系统误差对成果的影响。附加参数的选择要考虑网形、冗余和参数相关性。'],
+ '147-12':['联合平差','举一项非摄影测量观测，写它提供的约束及定权方法。','把 GNSS 摄站位置、IMU 姿态或地面测量等观测与像点观测联立，利用各自精度定权。不同观测互相补充，有助于增强弱网的几何约束、减少外业控制并改善结果的可靠性。'],
+ four:['四格内插','先看 p179 第 6 题原图。在纸上标好行列方向，分别写出两次横向内插和一次纵向内插的结果。','按图中下标，u＝v＝1/4。上排 102×3/4＋112×1/4＝104.5，下排 118×3/4＋126×1/4＝120。最后 104.5×3/4＋120×1/4＝108.375。中间不取整。','q5-6'],
+ corner:['三种角点算子','画三列，分别写窗口、响应量和角点筛选条件。','Harris 用梯度二阶矩矩阵构造响应并筛选局部极大值。SUSAN 在圆形模板内比较与核像元亮度相近的区域，用区域大小变化判断候选点。Förstner 结合误差椭圆的圆度和权值选点。三者都应写清阈值与局部筛选。'],
+ vote:['Hough 投票循环','用两层循环写清遍历对象、投票位置和取峰后得到的结果。','建立并清零累加器。外层遍历边缘点，内层遍历法线角 θ，计算 ρ＝x cos θ＋y sin θ，把量化后的格子加 1。设阈值并在邻域中取峰，根据峰值对应的参数恢复直线。'],
+ tower:['粗到细搜索图','在纸上画左右两座影像金字塔，标出建塔方向、初始搜索层、预测值传递和细层搜索窗。','先低通再降采样，由细到粗建塔。从最粗层大范围搜索，以粗层匹配位置预测下一细层。若每级缩小一半，则坐标或视差传递到细一级需乘 2。在预测位置附近小范围修正，逐层回到原分辨率。'],
+ measure:['五种测度的极值方向','把相关函数、协方差、NCC、SSD、SAD 分成取最大和取最小两组，写出各自的式子。','相关函数 Σab/n、协方差 Σ(a−ā)(b−b̄)/n 和归一化相关系数 NCC 取最大。SSD＝Σ(a−b)²、SAD＝Σ|a−b| 取最小。NCC 用去均值后的内积除以两向量的模长之积，常量窗口要先处理零分母。'],
+ pixel:['整像素相关的理论精度','设采样间隔为 Δ，仅考虑正确峰取整引入的误差。写出误差区间、概率密度、均方误差积分和像素单位下的结果。','取整误差 e 在 [−Δ/2, Δ/2] 均匀分布，概率密度 1/Δ，均值 0。从 −Δ/2 到 Δ/2 积分，E(e²)＝(1/Δ)∫ e² de＝[e³/(3Δ)] 的上限值减下限值＝Δ²/12。开方得 σ＝Δ/√12。令 Δ＝1 像素，得约 0.289 像素。'],
+ vll:['VLL 主循环','画铅垂线，标出固定量、试探的变量、左右窗口和停止条件。','固定物方 X、Y，在给定范围逐个试 Z。把候选点分别投到左右影像，取窗口计算相关系数，记录得分和 Z。遍历后以最大相关值对应的 Z 为初值，可缩步长或拟合峰顶进一步精化。'],
+ census:['图 6-5-3 · 汉明距离','用 p222 图 6-5-3 的两组灰度值。按行从左到右，小于本窗中心记 1，其余记 0。保留中心位，算出左右编码、异或结果和汉明距离。','中心灰度为 56 和 89。左串 11100 00000 00011，右串 11101 11000 10000，异或得 00001 11000 10011。共有 6 位为 1，汉明距离为 6。'],
+ ray:['多视搜索射线','画出基准片射线和至少两张目标片，标出高程上下界、候选空间点和投影位置。','固定基准像点，沿其射线按高程取候选点，再投影到其他可见的影像，在同名核线上匹配。比较多片综合相似度选最佳高程。注意与固定 X、Y 的 VLL 区分。'],
+ energy:['默写 SGM 能量式','先写能量式，再解释数据项、两个惩罚和指示函数。','E(D)＝Σₚ{C(p,Dₚ)＋Σq∈N(p)[P₁ I(|Dₚ−Dq|＝1)＋P₂ I(|Dₚ−Dq|＞1)]}。C 表示匹配代价。相邻视差相同不罚，差 1 罚 P₁，超过 1 罚 P₂，通常 0＜P₁＜P₂。'],
+ height:['DHM 和 DSM','先展开两个缩写，再用一栋教学楼说明模型记录的高度有什么区别。','本教材中 DHM 指数字高度模型，与 DEM 同义。按裸地高程建模时，楼的位置记录地面高程。DSM 是数字表面模型，包含建筑和树木等地表覆盖物，楼的位置可记录屋顶高程。'],
+ interpolate:['三类内插方法','分三行写移动曲面拟合、多面函数、有限元的计算单元、求解思路及局限。','移动曲面拟合在待求点邻域选点加权拟合，局部适应性好，但需避免病态分布。多面函数叠加各中心核函数，整体性强，大范围联立开销大。有限元分单元用形函数表达，方便处理约束，过度平滑会损失地貌细节。'],
+ blocks:['四片光束法 · A、B 维数','看图先写出像点观测分量数。按已知内方位、固定平高点，分别数外方位和物点坐标改正数。','每片 6 点共 4 片，每点 2 行，得 48 行。外方位 4×6＝24 列，所以 A 为 48×24。加密点 3、4、5、6 共有 12 个坐标未知数，所以 B 为 48×12。固定控制点的 B 行为零。','example8'],
+ edge:['方格与三角形的出口','各画一个单元。给定一个等高值和一条进入边，分别说明怎样找离开边、怎样继续追踪。','一般位置下，三角形已有进入边时只剩一条有效的出口边。方格有四个交点时存在鞍部歧义，要按一致的地形判别规则决定连接。通过出口的邻接单元继续追踪，处理好边界、闭合和重复标记。'],
+ frame:['框幅影像的正解与反解','从各自输入出发，画两条有箭头的处理流程。标注插值、迭代和可能的空洞。','正解从原片像元沿射线与地面求交，再映到输出格网，地面高程未知时可用 DEM 迭代，输出可能重叠或留空。反解逐一访问输出格点，从 DEM 取高程，以共线方程投回原片，再重采样灰度。'],
+ pack:['考务与文具','按正式考试通知核对时间、考场和入场要求。写下出发时间、证件和需要携带的文具。','确认考试日期及开考时间，检查路线与提前到达时间。按课程要求准备证件、书写工具和允许携带的计算工具。']
+};
+// Each row has explicit destinations. A group opens the first exercise and keeps its own order.
+const chapters={5:[5,6,7,12],6:[4,5,6,7,9,10,11,12,16,21,22,23,24,25,26],7:[2,3,9,11,13,16,17,21,22,23]};
+const group=(c,nums=chapters[c])=>nums.map(n=>'q'+c+'-'+n);
+const first19=[...group(5),...group(6)];
+const series={
+ oral19:[first19,'口答 19 题','每题 1 分钟'],
+ oral29:[[...first19,...group(7)],'口答 29 题','每题 40 秒'],
+ revisit6:[group(6,[16,21,22,23,24,25,26]),'复述 16、21–26 题','第 6 章复述'],
+ contour:[group(7,[13,21,22,23]),'重画 13、21–23 题','第 7 章流程'],
+ work5:[group(5),'核对作业 1、2、3、5','第 5 章对应练习'],
+ terms:[['t1','t6','t8','t10','t14','t16','t18','t19','t22'],'抽背名词','考前抽背']
+};
+const rows={
+ 'd18-0':['q5-5','q5-6','@four|画四格','drill/bil|换数练内插'],
+ 'd18-1':['q5-7','@corner|对比三种算子'],
+ 'd18-2':['q5-12','@vote|默写投票循环','+work5'],
+ 'd19-0':['q5-6|复算四格',...group(6,[4,5,6,7]),'@tower|画粗到细搜索图','@measure|列五种测度'],
+ 'd19-1':['q6-9','q6-10','@pixel|推导 0.29 像素','@vll|画 VLL 循环','drill/peak|练峰顶拟合'],
+ 'd19-2':['q6-11','q6-12','x4|B 卷综合 2 · 专练','d10|默写 LSM 八列'],
+ 'd19-3':['@67-8','@67-10','@67-7|坐标系','t1|内方位','t2|外方位','d1|推共线方程'],
+ 'd19-4':['x4|20 卷综合 2 · LSM','q7-2','q7-3','@height|辨析 DHM 和 DSM','drill/cell|算行列号'],
+ 'd20-0':[...group(6,[16,21,22]),'@census|算汉明距离'],
+ 'd20-1':[...group(6,[23,24,25]),'@ray|画多视搜索射线','@energy|默写 SGM','drill/sgm|算邻域惩罚'],
+ 'd20-2':['q6-26','+oral19'],
+ 'd20-3':['@147-1','@147-2','@147-5','@147-8','drill/bundle|练 n、t、r'],
+ 'd20-4':['c4|基础练习综合 2','q7-9','q7-11','@interpolate|比较三类内插'],
+ 'd21-0':['@67-16','@67-17','d2|求 ∂X/∂ω','d4|后交线性化'],
+ 'd21-1':['@103-5','@103-6','@103-10','q7-16','drill/slope|算坡率与坡向'],
+ 'd21-2':['@103-12','x2|p103 第 13 题','z8|陶 9 第 2 题','z9|陶 9 第 3 题'],
+ 'd22-0':['@147-4','@147-5','@147-6','@147-7','f8|区分三种空三','x3|20 卷五·1 初值与误差式'],
+ 'd22-1':['@147-8','@blocks|写 A、B 维数','c1|13 卷图④','routes/netlab|涂 10×10 块阵','d7|推改化法方程'],
+ 'd22-2':['c1|比较固定与带权','drill/bundle|口算 n、t、r','q7-21','drill/tin|算三角形权重'],
+ 'd23-0':['q5-7','q5-12','@vll|画 VLL 循环','q7-13','q7-22','@edge|比较出口'],
+ 'd23-1':['d9|推抛物线顶点','d10|推 LSM 八列式','q7-23','q7-22|对比第 22 题'],
+ 'd23-2':['+revisit6','@energy|默写 SGM','z5|八章作业 5 · 专练','drill/stereo|算人工视差','z6|口答景观图'],
+ 'd24-0':['q7-17','x5|原片与正射','drill/iter|练射线迭代','+contour'],
+ 'd24-1':['@basics|八章作业 1 · 专练','@frame|作业 2 · 画正反解','z2|线阵迭代','z3|作业 3 · 遮挡'],
+ 'd24-2':['z4|作业 4 · 匀色与拼接','x6|综合 1 · 画生产流程','z7|陶 9 第 1 题'],
+ 'd25-0':['mock/s13|打开 90 分钟模拟卷',...['填空','名词','简答','综合一','综合二'].map((n,i)=>'m'+(i+1)+'|'+n)],
+ 'd25-1':['mock/slotReview|核对五组得分点','mock/slotMistakes|记录错因','errors/errList|查看错题'],
+ 'd25-2':['errors/errList|重做错题','mock/s13|重开试题','mock/slotMistakes|写下解题第一步'],
+ 'd26-0':['+oral29','@pixel|整像素积分','@energy|SGM 能量式','q7-16|第 16 题 · 坡向'],
+ 'd26-1':['mock/slotMistakes|看昨天的错因','errors/errList|重做错题','@147-8','x3|B 卷综合 1 · 专练','x4|B 卷综合 2 · 专练'],
+ 'd26-2':['+terms','z2|线阵迭代','z5|立体配对片','z9|五套系统','@pack|核对考务'],
+ 'd20-extra':['@overlap|航向与旁向重叠','drill/scale|摄影比例尺','t3|像点位移','d3|投影差'],
+ 'd21-extra':['@67-7','@67-9'],
+ 'd22-extra':['@147-11','@147-12','t12|自检校','t13|联合平差','t14|回忆集简答 13 · POS'],
+ 'd27-extra':['terms/5|名词抽背','methods/9|共线与定向','methods/10|光束法计数','methods/11|LSM','questions/q6-25|SGM','methods/12|DEM 两条路线']
+};
+// A lesson link carries the day and item in the hash. Reloading or copying it keeps the lesson sequence.
+const sheets={};
+const elt=(tag,cls='',value='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value)el.textContent=value;return el};
+const link=(url,title,cls='')=>{const a=elt('a',cls,title);a.href=url;return a};
+const pen='<path d="m15 5 4 4M4 20l4.4-1L21 6.4a1.5 1.5 0 0 0 0-2.1l-1.3-1.2a1.5 1.5 0 0 0-2.1 0L5 15.6 4 20ZM13 20h8"/>';
+const book='<path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>';
+function lane(copy,source=false){
+ const box=elt('div','slotLine'+(source?' sources':'')),mark=elt('span','slotKind');
+ mark.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">'+(source?book:pen)+'</svg>';
+ mark.append(document.createTextNode(copy));box.append(mark);return box
+}
+const main=document.querySelector('main.wrap'),bar=elt('div'),work=elt('section','panel');
+bar.id='slotBar';bar.hidden=work.hidden=true;bar.setAttribute('role','navigation');bar.setAttribute('aria-label','本时段练习导航');
+work.id='work';main.append(work);main.prepend(bar);
+const routeTitle=k=>{
+ const m=/^q([567])-(\d+)$/.exec(k);
+ if(m)return 'p'+(m[1]==='5'?179:m[1]==='7'?264:+m[2]<=7?228:229)+' 第 '+m[2]+' 题';
+ const b=/^@(\d+)-(\d+)$/.exec(k);
+ if(b)return 'p'+b[1]+' 第 '+b[2]+' 题';
+ return k.startsWith('@')?cards[k.slice(1)][0]:k
+};
+const paperName=k=>/^\d+-\d+$/.test(k)?routeTitle('@'+k):'';
+const selfCards=new Map();
+for(const [k,[name,prompt,answer,scan]] of Object.entries(cards)){
+ const title=paperName(k),el=elt('article','slotCard box');el.hidden=true;
+ const picture=k==='147-8'?'example8':scan;
+ el.append(elt('div','overline',(title?title+'　·　':'日程任务　·　')+'自主核对'),elt('h2','',name));
+ if(sheets[k]||picture){
+  const b=elt('button','scanImg slotImage');b.type='button';
+  const image=elt('img');image.alt=(title||name)+' 原图，点击放大';
+  if(picture)b.dataset.scan=picture;
+  else{
+   image.loading='lazy';image.src=sheets[k];
+   b.onclick=()=>{const x=document.querySelector('#scanModal');document.querySelector('#bigImg').src=image.src;x.showModal();x.scrollTop=0}
+  }
+  b.append(image);el.append(b,elt('small','slotOrigin','教材原图 · 点击放大'))
+ }else if(title){
+  el.append(elt('small','slotOrigin','教材 '+title+' · 以下为配套练习，原题见教材对应页。'))
+ }
+ el.append(elt('p','slotPrompt',prompt));
+ if(k==='census'){
+  const matrix=elt('div','slotGrid');
+  for(const [header,values]of [['左窗口',[54,51,54,57,62,74,72,56,59,63,85,71,83,53,55]],['右窗口',[60,49,51,95,64,70,80,89,118,99,83,92,108,101,109]]]){
+   const table=elt('table');table.append(elt('caption','',header));
+   for(let i=0;i<3;i++){const r=table.insertRow();for(let j=0;j<5;j++)r.insertCell().textContent=values[i*5+j]}
+   matrix.append(table)
+  }
+  el.append(matrix)
+ }
+ const field=elt('label','slotInput','我的记录'),input=elt('textarea'),saveHint=elt('small','','随复习记录保存');
+ input.rows=5;input.placeholder='先独立作答，画图题可以在纸上完成，再记下关键步骤。';input.dataset.note='sheet-'+k;
+ field.append(saveHint,input);
+ const det=elt('details','explain'),foot=elt('div','workFoot');
+ det.append(elt('summary','','展开自查要点'),elt('p','',answer));
+ el.append(field,det,foot);work.append(el);selfCards.set(k,el)
+}
+const tasks=new Map();
+const review=document.querySelector('#mock details.grade'),mistakes=document.querySelector('#mock .notes');
+review.id='slotReview';mistakes.id='slotMistakes';
+for(const [id,steps] of Object.entries(rows)){
+ const day=id.slice(1,3),extra=id.endsWith('-extra'),owner=document.querySelector('.day[data-date="'+day+'"]');
+ const row=extra?(day==='27'?owner.querySelector('section.box'):owner.querySelector('.sheet>.muted')):owner.querySelector('[data-k="'+id+'"]')?.closest('.task');
+ if(!row)continue;
+ const content=extra?row:row.querySelector(':scope > div');
+ const when=extra?(day==='27'?'考前回顾':'选做'):row.querySelector('.when span').textContent;
+ const back='#plan/'+day+'/'+id,items=[],buttons=[];
+ const line=lane(extra?(day==='27'?'去回顾':'选做'):'去练习'),buttonsBox=elt('div','slotActions');
+ line.append(buttonsBox);
+ for(const code of steps){
+  const [k,caption]=code.split('|'),seriesInfo=k.startsWith('+')?series[k.slice(1)]:null;
+  const t=seriesInfo?seriesInfo[1]:caption||routeTitle(k),first=items.length;
+  for(const target of (seriesInfo?seriesInfo[0]:[k])){
+   const path=target.startsWith('@')?'work/'+target.slice(1):target.includes('/')?target:'practice/'+target;
+   const title=seriesInfo?routeTitle(target):t;
+   items.push({path,title,group:seriesInfo?.[2],url:'#'+path+'/'+id+'/'+items.length})
+  }
+  const step=items[first],a=link(step.url,t,'slotAct');
+  const q=step.path.split('/')[1];
+  a.setAttribute('aria-label',when+' · '+t);
+  a.title=seriesInfo?'按顺序练习 · '+seriesInfo[2]:step.path.startsWith('work/')?'自主核对 · '+cards[q][0]:'打开'+t;
+  if(!seriesInfo&&step.path.startsWith('practice/'))a.dataset.q=q;
+  buttonsBox.append(a);buttons.push(a)
+ }
+ if(extra&&day!=='27'){line.classList.add('extra');row.after(line)}
+ else{
+  const source=content.querySelector(':scope > .links');
+  const old=content.querySelector(':scope > .goto');
+  if(old&&(id==='d25-0'||id==='d26-0'||day==='27'))old.remove();
+  if(source){
+   const srcRow=lane('查资料',true);source.before(line,srcRow);srcRow.append(source)
+  }else content.querySelector(':scope > p').after(line)
+ }
+ tasks.set(id,{items,when,day,back,row,buttons,line});
+}
+let nextUrl='';
+const existingNext=document.getElementById('nextText');
+const practiceBack=link('#plan','返回本时段','slotBack');
+function paintNav(cur,place,dest){
+ const parts=location.hash.slice(1).split('/'),id=parts[2],t=tasks.get(id);
+ bar.hidden=true;bar.replaceChildren();nextUrl='';
+ if(existingNext)existingNext.textContent='下一题 →';
+ document.querySelectorAll('.slotHere').forEach(v=>v.classList.remove('slotHere'));
+ if(cur==='plan'){
+  if(t&&t.day===place){
+   t.row.classList.add('slotHere');
+   const idx=Number(parts[3]||0);
+   const focus=t.buttons.find(a=>a.hash.endsWith('/'+idx))||t.buttons[0];
+   focus?.focus({preventScroll:true});
+   return t.row
+  }
+  return dest
+ }
+ let sheet=null;
+ if(cur==='work'){
+  sheet=selfCards.get(place);for(const v of selfCards.values())v.hidden=v!==sheet;
+  if(!sheet){location.replace('#plan');return dest}
+  sheet.querySelector('details').open=false;
+  sheet.querySelector('.workFoot').replaceChildren(link('#plan','← 返回日程','slotBack'));
+  document.querySelectorAll('[data-view="plan"]').forEach(a=>a.setAttribute('aria-current','page'))
+ }
+ const index=Number(parts[3]),current=t?.items[index];
+ if(!current||current.url!==location.hash)return dest;
+ const back=t.back+'/'+index,prev=t.items[index-1],next=t.items[index+1];
+ const goBack=()=>link(back,'← 返回本时段','slotBack');
+ nextUrl=next?.url||back;
+ if(cur==='practice'&&existingNext)existingNext.textContent=next?'本时段下一项 →':'返回本时段';
+ if(cur==='mock'){
+  review.open=place==='slotReview';
+  if(place==='slotMistakes')dest=mistakes;
+ }
+ const prevLink=()=>link(prev.url,'← 上一项','slotStepPrev');
+ const nextLink=()=>link(nextUrl,next?'下一项 →':'返回日程 →','slotStepNext');
+ const expl=elt('span','slotWhere','12.'+t.day+'　'+t.when+(current.group?'　·　'+current.group:''));
+ const select=elt('select');select.setAttribute('aria-label','切换本时段任务');
+ t.items.forEach((item,i)=>{
+  const text=/^t\d+$/.test(item.title)?(window.questionsData?.[item.title]?.t||'名词 '+item.title.slice(1)):item.title;
+  select.add(new Option((i+1)+' / '+t.items.length+'　'+text,item.url))
+ });
+ select.selectedIndex=index;select.onchange=()=>{location.hash=select.value};
+ const right=elt('div','slotStepper');
+ if(prev)right.append(prevLink());
+ right.append(select);if(next){const a=nextLink();a.title='下一项 · '+next.title;right.append(a)}
+ bar.append(goBack(),expl,right);bar.hidden=false;
+ if(sheet){const foot=sheet.querySelector('.workFoot');foot.replaceChildren(goBack());if(next)foot.append(nextLink())}
+ if(dest&&cur!=='work')dest.before(bar);else main.prepend(bar);
+ if(cur==='routes'&&place==='netlab'){
+  const active=location.hash;
+  const choose=()=>{const el=document.getElementById('geoSet');if(location.hash===active&&el.value!=='c1'){el.value='c1';el.dispatchEvent(new Event('change'))}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',choose,{once:true});else choose()
+ }
+ return bar
+}
+function afterGrade(foot){
+ if(bar.hidden||!nextUrl)return;
+ const a=bar.querySelector('.slotBack');if(!a)return;
+ practiceBack.href=a.hash;
+ foot.append(practiceBack);
+ if(nextUrl!==a.hash)foot.append(link(nextUrl,'本时段下一项 →','slotStepNext gradeAction'));
+}
+return {paintNav,afterGrade,next:()=>nextUrl}
+})();
 const ticks=all('input[data-k]'),notes=all('[data-note]'),dates=all('.day'),qs=all('#questions .card'),ts=all('#terms .card');
 const today=()=>{const pts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),v=Object.fromEntries(pts.map(p=>[p.type,p.value]));return v.year=='2026'&&v.month=='12'&&v.day>=18&&v.day<=27?Number(v.day):18};
 let state={},persist=true;
@@ -405,6 +719,7 @@ function navigate(){
   if(dest&&dest.closest('.panel')?.id!==cur)dest=null;
   if(cur==='questions'||cur==='terms'){only[cur==='terms'?'t':'q']=false;refresh()}
  }
+ dest=window.sessionPlan.paintNav(cur,place,dest);
  if(dest)dest.scrollIntoView({block:'start'});else window.scrollTo(0,0)
 }
 addEventListener('hashchange',navigate);
@@ -1497,6 +1812,7 @@ function feedback(code,txt,p){
  if(p.id==='fb'&&personal.accept(code))foot.prepend(act('查看我的卷面版',()=>displayDraft(code,txt,true),'primary'));
  if(q.code)foot.append(act('查看程序与框图',()=>{const m=$('#model');if(p.id==='fb'){const det=$('.refanswer');det.open=true;m.querySelector('details').open=true;m.scrollIntoView()}else jump('practice/'+code)}));
  if(p.id==='fb')foot.append(act('修改后再答',()=>{$('#myAnswer').focus();$('#myAnswer').scrollIntoView({block:'center'})}));
+ if(p.id==='fb')window.sessionPlan.afterGrade(foot);
  box.append(foot);if(p.id!=='fb'){const ans=make('div');showSolution(ans,code);essayOption(ans.querySelector('.twoModes'),code,txt);box.append(ans)}
  if(p.id==='fb'){
   if(personal.accept(code))displayDraft(code,txt,false);
@@ -1535,7 +1851,7 @@ function renderQ(code){
 pool.onchange=()=>jump('practice/'+ids.find(k=>bank[k].g===pool.value));
 item.onchange=()=>jump('practice/'+item.value);
 $('#rand').onclick=()=>{const group=ids.filter(k=>bank[k].g===pool.value&&k!==id);jump('practice/'+group[Math.floor(Math.random()*group.length)])};
-$('#nextText').onclick=()=>jump('practice/'+ids[(ids.indexOf(id)+1)%ids.length]);
+$('#nextText').onclick=()=>{const to=window.sessionPlan.next();if(to)location.hash=to;else jump('practice/'+ids[(ids.indexOf(id)+1)%ids.length])};
 $('#myAnswer').oninput=ev=>{saveDraft(id,ev.target.value);$('#fb').replaceChildren();clearVersion();set('#draftInfo',safe?'草稿已保存':'仅本次有效')};
 $('#myAnswer').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('#checkText').click()};
 $('#checkText').onclick=()=>{if(photoAnswer.check())feedback(id,$('#myAnswer').value,$('#fb'))};
